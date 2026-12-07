@@ -89,10 +89,10 @@ export const VehicleServicesHub: React.FC = () => {
   const totalInterest = totalPayable - loanAmount;
 
   const tabs: { id: ServiceHubTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'challan', label: 'Challans', icon: FileWarning },
-    { id: 'parking', label: 'Parking', icon: ParkingSquare },
-    { id: 'rto', label: 'RC & Cover', icon: Car },
-    { id: 'services', label: 'Care & EMI', icon: Wrench },
+    { id: 'challan', label: 'Violation desk', icon: FileWarning },
+    { id: 'parking', label: 'Bay booker', icon: ParkingSquare },
+    { id: 'rto', label: 'Papers', icon: Car },
+    { id: 'services', label: 'Care desk', icon: Wrench },
   ];
 
   const insPriceMap = {
@@ -111,27 +111,38 @@ export const VehicleServicesHub: React.FC = () => {
     <section id="vehicle-services" className="bg-[#0C0A09] text-white border-y border-stone-800 py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
-            Garage Companion
+          <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
+            Road-life desk
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">
-            Fines, Bays, Registration Records & Car Care in One Place
+            Clear violations, reserve a bay, check your papers, book a service slot
           </h2>
+          <p className="text-sm text-stone-400 mt-1 max-w-3xl">
+            Everything that comes after the toll gate, kept on one switchable board.
+          </p>
         </div>
 
-        <div className="bg-white rounded-none sm:rounded-[1.75rem] border border-stone-300/80 shadow-[8px_8px_0_0_#D97706] overflow-hidden">
-          <div className="flex overflow-x-auto border-b border-slate-200 bg-slate-50 px-2 pt-2 gap-1">
+        <div className="bg-white rounded-none sm:rounded-[1.75rem] border border-stone-300/80 shadow-[8px_8px_0_0_#D97706] overflow-hidden lg:flex">
+          {/* Tab rail: horizontal scroll on mobile, vertical rail on lg */}
+          <div
+            role="tablist"
+            aria-label="Vehicle services"
+            className="flex lg:flex-col overflow-x-auto lg:overflow-visible border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50 px-2 py-2 lg:p-3 gap-1 lg:w-56 shrink-0"
+          >
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const active = activeServiceTab === tab.id;
               return (
                 <button
                   key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setActiveServiceTab(tab.id)}
-                  className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap rounded-t-xl border-b-2 transition cursor-pointer ${
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap text-left rounded-lg border-b-2 lg:border-b-0 lg:border-l-4 transition cursor-pointer ${
                     active
-                      ? 'bg-white text-[#D97706] border-[#D97706]'
-                      : 'text-slate-600 border-transparent hover:text-slate-900'
+                      ? 'bg-white text-[#D97706] border-[#D97706] shadow-xs'
+                      : 'text-slate-500 border-transparent hover:text-slate-900 hover:bg-white/70'
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -141,7 +152,7 @@ export const VehicleServicesHub: React.FC = () => {
             })}
           </div>
 
-          <div className="p-5 sm:p-8">
+          <div className="p-5 sm:p-8 flex-1 min-w-0">
             {/* TAB 1: E-CHALLAN */}
             {activeServiceTab === 'challan' && (
               <div className="space-y-6 animate-fade-in-up">
@@ -206,67 +217,67 @@ export const VehicleServicesHub: React.FC = () => {
                     </p>
                   </div>
                 ) : (
-                  <div className="grid md:grid-cols-2 gap-4">
-                    {filteredChallans.map((c) => (
-                      <div
-                        key={c.id}
-                        className="rounded-2xl border border-slate-200 p-4 flex flex-col justify-between gap-4 hover:shadow-md transition bg-slate-50/50"
-                      >
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-bold text-slate-500">
+                  <div className="border border-slate-200 rounded-md overflow-hidden">
+                    {/* Column header (md+) */}
+                    <div className="hidden md:grid grid-cols-[9rem_1fr_7rem_9rem] gap-4 px-4 py-2 bg-slate-100 border-b border-slate-200 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                      <span>Ticket</span>
+                      <span>Violation</span>
+                      <span className="text-right">Amount</span>
+                      <span className="text-right">Settle</span>
+                    </div>
+                    <ul className="divide-y divide-slate-200">
+                      {filteredChallans.map((c) => (
+                        <li
+                          key={c.id}
+                          className={`grid md:grid-cols-[9rem_1fr_7rem_9rem] gap-x-4 gap-y-2 px-4 py-3.5 items-center border-l-4 ${
+                            c.status === 'Pending'
+                              ? 'border-l-rose-500 bg-white'
+                              : 'border-l-emerald-500 bg-slate-50/60'
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="font-mono text-xs font-bold text-slate-700 truncate">
                               #{c.id}
-                            </span>
-                            <span
-                              className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                                c.status === 'Paid'
-                                  ? 'bg-emerald-100 text-emerald-800'
-                                  : 'bg-rose-100 text-rose-700'
-                              }`}
-                            >
-                              {c.status}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono font-extrabold text-sm text-[#D97706] bg-amber-50 px-2 py-0.5 rounded">
+                            </p>
+                            <p className="font-mono text-[11px] font-extrabold text-[#D97706] mt-0.5">
                               {c.regNo}
-                            </span>
-                            <span className="text-[11px] font-semibold text-slate-500">
-                              {c.courtStatus}
-                            </span>
+                            </p>
                           </div>
-                          <h4 className="text-sm font-bold text-slate-900">{c.violation}</h4>
-                          <p className="text-xs text-slate-500 flex items-center gap-1.5">
-                            <MapPin className="h-3.5 w-3.5 shrink-0" />
-                            {c.location} • {c.date}
-                          </p>
-                        </div>
 
-                        <div className="flex items-center justify-between pt-3 border-t border-slate-200">
-                          <div>
-                            <span className="text-[10px] uppercase text-slate-400 font-semibold block">
-                              Fine Amount
-                            </span>
-                            <span className="text-lg font-extrabold text-slate-900">
-                              ₹{c.amount.toLocaleString('en-IN')}
-                            </span>
+                          <div className="min-w-0">
+                            <h4 className="text-sm font-bold text-slate-900">{c.violation}</h4>
+                            <p className="text-xs text-slate-500 flex items-start gap-1.5 mt-0.5">
+                              <MapPin className="h-3.5 w-3.5 shrink-0 mt-px" />
+                              <span>
+                                {c.location} • {c.date}
+                                {c.courtStatus ? ` • ${c.courtStatus}` : ''}
+                              </span>
+                            </p>
                           </div>
-                          {c.status === 'Pending' ? (
-                            <button
-                              onClick={() => payChallan(c.id, 'UPI Instant Settlement')}
-                              className="rounded-xl bg-[#D97706] hover:bg-[#D97706] text-white px-4 py-2 text-xs font-bold shadow-sm cursor-pointer transition"
-                            >
-                              Pay Challan Now
-                            </button>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-                              <CheckCircle2 className="h-4 w-4" />
-                              Settled {c.paidAt}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+
+                          <p className="font-mono text-base font-extrabold text-slate-900 md:text-right tabular-nums">
+                            ₹{c.amount.toLocaleString('en-IN')}
+                          </p>
+
+                          <div className="md:text-right">
+                            {c.status === 'Pending' ? (
+                              <button
+                                type="button"
+                                onClick={() => payChallan(c.id, 'UPI Instant Settlement')}
+                                className="inline-flex items-center rounded border border-[#D97706] text-[#B45309] hover:bg-amber-50 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer transition"
+                              >
+                                Settle fine
+                              </button>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+                                <CheckCircle2 className="h-4 w-4" />
+                                Paid {c.paidAt}
+                              </span>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
