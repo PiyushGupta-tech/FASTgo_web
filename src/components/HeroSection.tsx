@@ -67,34 +67,33 @@ export const HeroSection: React.FC = () => {
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-300/25 px-3.5 py-1.5 text-xs font-semibold text-amber-100 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               {accountMode === 'corporate'
-                ? 'Corporate Fleet FASTag • Bulk Issuance & Centralized Wallet'
-                : 'Everything for your Car — NETC FASTag, E-Challan & Smart Parking'}
+                ? 'Fleet desk for bulk tags, shared wallets & live usage control'
+                : 'Built for Indian roads — tags, fines, parking & KYC in one desk'}
             </div>
 
             <p className="font-display text-amber-200/90 text-sm font-semibold tracking-[0.18em] uppercase">
-              Fastgo Mobility Hub
+              FASTgo Vehicle Desk
             </p>
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1]">
-              Buy & Recharge{' '}
+              Stay highway-ready with{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-orange-200">
-                FASTag Online.
+                FASTag, fines & parking
               </span>{' '}
-              Zero Toll Hassles.
+              handled in minutes.
             </h1>
 
             <p className="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
-              Manage your NETC FASTag wallet, activate the ₹3,000 NHAI Annual Pass, pay pending
-              traffic E-Challans, book smart parking slots, and complete instant Video-KYC — all in
-              one secure super-portal.
+              Top up your NETC wallet, unlock the NHAI ₹3,000 Annual Pass, clear unpaid
+              E-Challans, reserve mall or airport parking, and finish Video-KYC without
+              bouncing between apps.
             </p>
 
-            {/* Primary HDFC-style Action Buttons */}
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 onClick={() => jumpToFastagTab('apply')}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white px-5 py-3 text-sm font-bold shadow-lg shadow-orange-900/25 transition cursor-pointer"
               >
-                Apply New FASTag
+                Get a New Tag
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
@@ -102,30 +101,29 @@ export const HeroSection: React.FC = () => {
                 className="inline-flex items-center gap-2 rounded-xl bg-white text-[#0C0A09] hover:bg-slate-100 px-5 py-3 text-sm font-bold shadow-md transition cursor-pointer"
               >
                 <Zap className="h-4 w-4 text-[#D97706]" />
-                Quick Recharge
+                Top Up Wallet
               </button>
               <button
                 onClick={() => jumpToFastagTab('annual-pass', liveVehicle?.regNo)}
                 className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white px-4 py-3 text-sm font-semibold backdrop-blur-sm transition cursor-pointer"
               >
                 <Sparkles className="h-4 w-4 text-amber-300" />
-                Activate Annual Pass
+                Unlock Annual Pass
               </button>
             </div>
 
-            {/* Trust Micro-Badges */}
             <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/15 max-w-lg">
               <div>
-                <p className="text-lg sm:text-xl font-extrabold text-white">5 Years</p>
-                <p className="text-[11px] text-slate-300">Auto-Renewing Tag Validity</p>
+                <p className="text-lg sm:text-xl font-extrabold text-white">Pan-India</p>
+                <p className="text-[11px] text-slate-300">NETC plaza acceptance</p>
               </div>
               <div>
-                <p className="text-lg sm:text-xl font-extrabold text-white">3 Sec</p>
-                <p className="text-[11px] text-slate-300">RFID Toll & Parking Entry</p>
+                <p className="text-lg sm:text-xl font-extrabold text-white">Bank-grade</p>
+                <p className="text-[11px] text-slate-300">Encrypted wallet flows</p>
               </div>
               <div>
-                <p className="text-lg sm:text-xl font-extrabold text-white">100M+</p>
-                <p className="text-[11px] text-slate-300">NETC FASTag Transactions</p>
+                <p className="text-lg sm:text-xl font-extrabold text-white">One desk</p>
+                <p className="text-[11px] text-slate-300">Tag, challan & parking</p>
               </div>
             </div>
           </div>
