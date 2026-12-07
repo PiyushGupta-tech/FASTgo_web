@@ -8,93 +8,93 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#0C0A09] text-stone-300 border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="space-y-3">
+          <div className="space-y-4">
             <FastgoLogo variant="dark" size="sm" />
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Fastgo keeps toll tags funded, fines cleared and parking sorted, so everyday drivers
-              and fleet desks spend less time on admin and more time on the road.
+            <p className="text-sm text-stone-400 leading-relaxed">
+              Fastgo keeps toll tags funded, fines settled, and parking moving — so drivers and
+              fleet teams spend less time on operations overhead.
             </p>
-            <div className="inline-flex items-center gap-1.5 text-[11px] text-emerald-300 font-semibold">
+            <div className="inline-flex items-center gap-1.5 text-[11px] text-emerald-300 font-semibold bg-emerald-500/10 border border-emerald-400/20 rounded-full px-3 py-1">
               <ShieldCheck className="h-4 w-4" />
-              Encrypted sessions • NETC-aligned processes
+              Encrypted sessions • NETC-aligned process flow
             </div>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-              Toll Tag Tools
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300 mb-3">
+              Toll Tag Suite
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <button onClick={() => jumpToFastagTab('recharge')} className="hover:text-white cursor-pointer">
-                  Top up a tag
+                <button onClick={() => jumpToFastagTab('recharge')} className="text-stone-300 hover:text-white cursor-pointer">
+                  Wallet top-up
                 </button>
               </li>
               <li>
-                <button onClick={() => jumpToFastagTab('apply')} className="hover:text-white cursor-pointer">
-                  Order a new tag
+                <button onClick={() => jumpToFastagTab('apply')} className="text-stone-300 hover:text-white cursor-pointer">
+                  New tag issuance
                 </button>
               </li>
               <li>
-                <button onClick={() => jumpToFastagTab('annual-pass')} className="hover:text-white cursor-pointer">
-                  ₹3,000 yearly highway pass
+                <button onClick={() => jumpToFastagTab('annual-pass')} className="text-stone-300 hover:text-white cursor-pointer">
+                  ₹3,000 annual highway pass
                 </button>
               </li>
               <li>
-                <button onClick={() => jumpToFastagTab('auto-recharge')} className="hover:text-white cursor-pointer">
-                  Wallet autopilot
+                <button onClick={() => jumpToFastagTab('auto-recharge')} className="text-stone-300 hover:text-white cursor-pointer">
+                  Auto top-up rules
                 </button>
               </li>
               <li>
-                <button onClick={() => jumpToFastagTab('kyc')} className="hover:text-white cursor-pointer">
-                  KYC desk & tag unblock
+                <button onClick={() => jumpToFastagTab('kyc')} className="text-stone-300 hover:text-white cursor-pointer">
+                  KYC desk & unfreeze
                 </button>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-              Driver Toolkit
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300 mb-3">
+              Driver Desk
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-sm">
               <li>
-                <button onClick={() => jumpToServiceTab('challan')} className="hover:text-white cursor-pointer">
-                  Challan lookup & payment
+                <button onClick={() => jumpToServiceTab('challan')} className="text-stone-300 hover:text-white cursor-pointer">
+                  Challan search & payment
                 </button>
               </li>
               <li>
-                <button onClick={() => jumpToServiceTab('parking')} className="hover:text-white cursor-pointer">
-                  Mall & airport parking
+                <button onClick={() => jumpToServiceTab('parking')} className="text-stone-300 hover:text-white cursor-pointer">
+                  Mall / airport parking
                 </button>
               </li>
               <li>
-                <button onClick={() => jumpToServiceTab('rto')} className="hover:text-white cursor-pointer">
-                  RC & registration details
+                <button onClick={() => jumpToServiceTab('rto')} className="text-stone-300 hover:text-white cursor-pointer">
+                  RC & registration records
                 </button>
               </li>
               <li>
-                <button onClick={() => jumpToServiceTab('services')} className="hover:text-white cursor-pointer">
+                <button onClick={() => jumpToServiceTab('services')} className="text-stone-300 hover:text-white cursor-pointer">
                   Car care & EMI planner
                 </button>
               </li>
               <li>
-                <button onClick={() => setIsPortalOpen(true)} className="hover:text-white cursor-pointer">
-                  My Desk (account)
+                <button onClick={() => setIsPortalOpen(true)} className="text-stone-300 hover:text-white cursor-pointer">
+                  My Desk account
                 </button>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-              Reach Us
+            <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300 mb-3">
+              Contact Grid
             </h4>
-            <ul className="space-y-2 text-xs text-slate-400">
+            <ul className="space-y-2.5 text-sm text-stone-400">
               <li>
-                Toll-free line: <strong className="text-white">1800-120-1243</strong>
+                Toll-free: <strong className="text-white">1800-120-1243</strong>
               </li>
               <li>
                 Missed-call balance: <strong className="text-white">720-805-3999</strong>
@@ -106,15 +106,15 @@ export const Footer: React.FC = () => {
                 Highway helpline: <strong className="text-amber-300">1033 (24×7)</strong>
               </li>
               <li>
-                Write to us: <strong className="text-white">support@fastgo.in</strong>
+                Email: <strong className="text-white">support@fastgo.in</strong>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-          <p>© {new Date().getFullYear()} Fastgo. All rights reserved.</p>
-          <p>Made for Indian roads: tolls, parking and paperwork, simplified.</p>
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-500">
+          <p>© {new Date().getFullYear()} FASTgo Mobility Systems Pvt. Ltd.</p>
+          <p>Built for Indian roads — tolls, parking, and compliance in one flow.</p>
         </div>
       </div>
     </footer>
