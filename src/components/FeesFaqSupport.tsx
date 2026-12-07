@@ -57,16 +57,16 @@ export const FeesFaqSupport: React.FC = () => {
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-                Know the Cost Upfront
-              </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-0.5 flex items-center gap-2">
+              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#D97706]">
+                // rate card
+              </p>
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-1 flex items-center gap-2">
                 <FileSpreadsheet className="h-6 w-6 text-[#D97706]" />
-                Tag Pricing & Refundable Deposit Chart
+                Issuance fees by vehicle class
               </h2>
             </div>
-            <p className="text-xs text-slate-500">
-              Security deposit is 100% refundable upon tag closure. Zero annual maintenance fee.
+            <p className="text-xs text-stone-500 max-w-xs sm:text-right">
+              Deposit comes back when you close the tag. No yearly maintenance charge.
             </p>
           </div>
 
@@ -123,110 +123,158 @@ export const FeesFaqSupport: React.FC = () => {
           </div>
         </div>
 
-        {/* FAQs + Grievance Support Split */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Searchable FAQs */}
-          <div className="lg:col-span-7 space-y-4">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-                Quick Answers
-              </span>
-              <h3 className="font-display text-2xl font-extrabold text-[#0C0A09] mt-0.5">
-                Questions Drivers Ask Us Most
-              </h3>
-            </div>
+        {/* Knowledge base + dispute intake */}
+        <div className="rounded-[1.75rem] border border-[#0C0A09] overflow-hidden bg-[#0C0A09] shadow-[12px_12px_0_0_#D97706]">
+          <div className="grid lg:grid-cols-12">
+            <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-white/10 p-6 sm:p-7 space-y-6">
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-amber-400">
+                  // knowledge base
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-2 leading-tight">
+                  Field notes for
+                  <span className="block text-amber-300">everyday drivers</span>
+                </h3>
+                <p className="text-xs text-stone-400 mt-2 leading-relaxed">
+                  Filter by topic or type a keyword. Answers open inline — no popup maze.
+                </p>
+              </div>
 
-            <div className="flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1">
-                <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <div className="relative">
+                <Search className="h-4 w-4 text-stone-500 absolute left-0 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={faqQuery}
                   onChange={(e) => setFaqQuery(e.target.value)}
-                  placeholder="Search KYC, Paytm migration, Annual Pass, balance..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-[#D97706] focus:outline-none"
+                  placeholder="Filter: KYC, pass, wallet…"
+                  className="w-full border-0 border-b border-white/20 bg-transparent pl-7 pr-2 py-2.5 text-sm text-white placeholder:text-stone-500 focus:border-amber-400 focus:outline-none rounded-none"
                 />
               </div>
-            </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setFaqCategory(cat)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold cursor-pointer transition ${
-                    faqCategory === cat
-                      ? 'bg-[#D97706] text-white'
-                      : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-2.5">
-              {filteredFaqs.map((faq, idx) => {
-                const isOpen = openFaqIdx === idx;
-                return (
-                  <div
-                    key={faq.q}
-                    className="bg-white rounded-xl border border-slate-200 overflow-hidden"
+              <div className="space-y-1">
+                {categories.map((cat, i) => (
+                  <button
+                    key={cat}
+                    onClick={() => {
+                      setFaqCategory(cat);
+                      setOpenFaqIdx(0);
+                    }}
+                    className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-xs font-bold transition cursor-pointer ${
+                      faqCategory === cat
+                        ? 'bg-amber-400 text-[#0C0A09]'
+                        : 'text-stone-300 hover:bg-white/5'
+                    }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer hover:bg-slate-50 transition"
-                    >
-                      <span className="text-sm font-bold text-slate-900">{faq.q}</span>
-                      <ChevronDown
-                        className={`h-4 w-4 text-slate-500 shrink-0 transition-transform ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <div className="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                    <span className="font-mono opacity-60 w-5">
+                      {cat === 'All' ? '••' : String(i).padStart(2, '0')}
+                    </span>
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-8 bg-[#FAFAF9] p-5 sm:p-7">
+              {filteredFaqs.length === 0 ? (
+                <p className="text-sm text-stone-500 py-10 text-center">
+                  Nothing matched that filter. Try another keyword.
+                </p>
+              ) : (
+                <ol className="divide-y divide-stone-200">
+                  {filteredFaqs.map((faq, idx) => {
+                    const isOpen = openFaqIdx === idx;
+                    return (
+                      <li key={faq.q}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                          className="w-full flex items-start gap-4 py-4 text-left cursor-pointer group"
+                        >
+                          <span className="font-mono text-xs font-bold text-amber-600 mt-0.5 w-7 shrink-0">
+                            {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span className="flex-1 min-w-0">
+                            <span className="flex items-start justify-between gap-3">
+                              <span className="font-display text-sm sm:text-base font-bold text-[#0C0A09] group-hover:text-[#B45309] transition">
+                                {faq.q}
+                              </span>
+                              <ChevronDown
+                                className={`h-4 w-4 text-stone-400 shrink-0 transition-transform mt-1 ${
+                                  isOpen ? 'rotate-180 text-amber-600' : ''
+                                }`}
+                              />
+                            </span>
+                            <span className="mt-1 inline-block text-[10px] font-bold uppercase tracking-wider text-stone-400">
+                              {faq.category}
+                            </span>
+                            {isOpen && (
+                              <span className="mt-3 block text-sm text-stone-600 leading-relaxed border-l-2 border-amber-400 pl-3">
+                                {faq.a}
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
             </div>
           </div>
+        </div>
 
-          {/* 24x7 Support & Grievance Redressal */}
-          <div id="support" className="lg:col-span-5 space-y-5">
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-              <div className="flex items-center gap-2 text-slate-900 font-extrabold text-base">
-                <AlertTriangle className="h-5 w-5 text-[#EA580C]" />
-                Raise a FASTag Grievance / Dispute
+        {/* Dispute desk + helplines */}
+        <div id="support" className="grid lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-7 rounded-2xl border-2 border-[#0C0A09] bg-white p-5 sm:p-6 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#D97706]">
+                  // dispute desk
+                </p>
+                <h4 className="font-display text-xl font-extrabold text-[#0C0A09] mt-1">
+                  Log a plaza issue
+                </h4>
               </div>
-              <form onSubmit={handleGrievanceSubmit} className="space-y-3">
-                <div className="grid grid-cols-2 gap-3">
+              <AlertTriangle className="h-5 w-5 text-[#EA580C] shrink-0" />
+            </div>
+            <form onSubmit={handleGrievanceSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <label className="block space-y-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
+                    Plate
+                  </span>
                   <input
                     type="text"
                     required
                     value={grvRegNo}
                     onChange={(e) => setGrvRegNo(e.target.value.toUpperCase())}
-                    placeholder="Vehicle Reg No"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono font-bold uppercase"
+                    placeholder="MH12DE1433"
+                    className="w-full border-0 border-b-2 border-stone-300 bg-transparent px-0 py-2 text-sm font-mono font-bold uppercase focus:border-[#D97706] focus:outline-none rounded-none"
                   />
+                </label>
+                <label className="block space-y-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
+                    Mobile
+                  </span>
                   <input
                     type="tel"
                     required
                     maxLength={10}
                     value={grvMobile}
                     onChange={(e) => setGrvMobile(e.target.value.replace(/\D/g, ''))}
-                    placeholder="Mobile Number"
-                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-mono"
+                    placeholder="10 digits"
+                    className="w-full border-0 border-b-2 border-stone-300 bg-transparent px-0 py-2 text-sm font-mono focus:border-[#D97706] focus:outline-none rounded-none"
                   />
-                </div>
+                </label>
+              </div>
+              <label className="block space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
+                  Issue type
+                </span>
                 <select
                   value={grvCategory}
                   onChange={(e) => setGrvCategory(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold bg-white"
+                  className="w-full border-2 border-[#0C0A09] bg-white px-3 py-2.5 text-xs font-bold rounded-none"
                 >
                   <option>Wrong / Double Toll Deduction</option>
                   <option>Tag Blacklisted Despite Sufficient Balance</option>
@@ -234,73 +282,82 @@ export const FeesFaqSupport: React.FC = () => {
                   <option>Wallet Closure & Security Deposit Refund</option>
                   <option>Monthly / Annual Pass Not Applied</option>
                 </select>
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
+                  Plaza (optional)
+                </span>
                 <input
                   type="text"
                   value={grvPlaza}
                   onChange={(e) => setGrvPlaza(e.target.value)}
-                  placeholder="Toll Plaza Name (optional)"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                  placeholder="e.g. Khalapur"
+                  className="w-full border-0 border-b-2 border-stone-300 bg-transparent px-0 py-2 text-sm focus:border-[#D97706] focus:outline-none rounded-none"
                 />
+              </label>
+              <label className="block space-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500">
+                  What happened
+                </span>
                 <textarea
                   rows={3}
                   required
                   value={grvDesc}
                   onChange={(e) => setGrvDesc(e.target.value)}
-                  placeholder="Describe your issue with date & transaction reference..."
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"
+                  placeholder="Date, amount, UTR if you have it…"
+                  className="w-full border-2 border-stone-300 bg-stone-50 px-3 py-2 text-xs focus:border-[#D97706] focus:outline-none rounded-none"
                 />
-                <button
-                  type="submit"
-                  className="w-full rounded-xl bg-[#D97706] hover:bg-[#1C1917] text-white py-2.5 text-xs font-bold shadow-sm cursor-pointer"
-                >
-                  Submit Grievance Ticket
-                </button>
-              </form>
+              </label>
+              <button
+                type="submit"
+                className="rounded-none bg-[#0C0A09] hover:bg-[#292524] text-amber-300 px-5 py-3 text-xs font-extrabold uppercase tracking-wide cursor-pointer"
+              >
+                File dispute ticket
+              </button>
+            </form>
 
-              {grievances.length > 0 && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800 flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>
-                    Active Ticket: <strong>{grievances[0].ticketId}</strong> ({grievances[0].status})
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Official Helplines Card */}
-            <div className="rounded-2xl bg-[#0C0A09] text-white p-5 space-y-3">
-              <h4 className="text-sm font-extrabold">24×7 Official Helplines</h4>
-              <div className="space-y-2.5 text-xs">
-                <div className="flex items-center justify-between py-1.5 border-b border-white/10">
-                  <span className="flex items-center gap-2 text-slate-300">
-                    <PhoneCall className="h-4 w-4 text-amber-300" />
-                    NHAI Toll Plaza Helpline
-                  </span>
-                  <span className="font-mono font-extrabold text-amber-300 text-sm">1033</span>
-                </div>
-                <div className="flex items-center justify-between py-1.5 border-b border-white/10">
-                  <span className="flex items-center gap-2 text-slate-300">
-                    <PhoneCall className="h-4 w-4 text-sky-300" />
-                    Missed Call Balance Check
-                  </span>
-                  <span className="font-mono font-bold">720-805-3999</span>
-                </div>
-                <div className="flex items-center justify-between py-1.5 border-b border-white/10">
-                  <span className="flex items-center gap-2 text-slate-300">
-                    <MessageCircle className="h-4 w-4 text-emerald-400" />
-                    WhatsApp ChatBanking
-                  </span>
-                  <span className="font-mono font-bold">70-700-222-22</span>
-                </div>
-                <div className="flex items-center justify-between py-1.5">
-                  <span className="flex items-center gap-2 text-slate-300">
-                    <Mail className="h-4 w-4 text-amber-300" />
-                    Toll-Free & Email Support
-                  </span>
-                  <span className="font-mono font-bold">1800-120-1243</span>
-                </div>
+            {grievances.length > 0 && (
+              <div className="bg-[#0C0A09] text-amber-200 p-3 text-xs font-mono flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>
+                  {grievances[0].ticketId} · {grievances[0].status}
+                </span>
               </div>
-            </div>
+            )}
+          </div>
+
+          <div className="lg:col-span-5 rounded-2xl bg-[#1C1917] text-white p-5 sm:p-6 space-y-4">
+            <h4 className="font-display text-lg font-extrabold">Always-on lines</h4>
+            <ul className="space-y-3 text-xs">
+              <li className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <span className="flex items-center gap-2 text-stone-300">
+                  <PhoneCall className="h-4 w-4 text-amber-300" />
+                  NHAI plaza
+                </span>
+                <span className="font-mono font-extrabold text-amber-300 text-sm">1033</span>
+              </li>
+              <li className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <span className="flex items-center gap-2 text-stone-300">
+                  <PhoneCall className="h-4 w-4 text-sky-300" />
+                  Missed-call balance
+                </span>
+                <span className="font-mono font-bold">720-805-3999</span>
+              </li>
+              <li className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <span className="flex items-center gap-2 text-stone-300">
+                  <MessageCircle className="h-4 w-4 text-emerald-400" />
+                  WhatsApp top-up
+                </span>
+                <span className="font-mono font-bold">70-700-222-22</span>
+              </li>
+              <li className="flex items-center justify-between gap-3">
+                <span className="flex items-center gap-2 text-stone-300">
+                  <Mail className="h-4 w-4 text-amber-300" />
+                  Toll-free desk
+                </span>
+                <span className="font-mono font-bold">1800-120-1243</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
