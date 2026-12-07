@@ -209,34 +209,44 @@ export const FastagHub: React.FC = () => {
   return (
     <section id="fastag-hub" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="mb-6">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-          Tag Control Room
+        <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#D97706]">
+          Toll tag workbench
         </span>
         <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-0.5">
-          Everything Your Toll Tag Needs, Under One Roof
+          Load, issue and verify your tag from a single desk
         </h2>
-        <p className="text-sm text-slate-500 mt-1">
-          Top up in seconds, order a fresh tag, set a wallet safety net, grab the yearly pass,
-          follow your delivery and clear KYC holds without leaving this page.
+        <p className="text-sm text-slate-500 mt-1 max-w-3xl">
+          Credit the wallet, book a new sticker, arm an autopilot top-up, claim the yearly pass,
+          follow the courier and lift KYC blocks &mdash; all without leaving this page.
         </p>
       </div>
 
-      <div className="bg-white rounded-none sm:rounded-[1.75rem] border border-stone-300/80 shadow-[8px_8px_0_0_#0C0A09] overflow-hidden">
-        {/* Scrollable Tab Bar */}
-        <div className="flex overflow-x-auto border-b border-stone-200 bg-[#0C0A09] px-2 pt-2 gap-1">
-          {tabs.map((tab) => {
+      <div className="bg-white rounded-none sm:rounded-[1.75rem] border border-stone-300/80 shadow-[8px_8px_0_0_#0C0A09] overflow-hidden lg:flex">
+        {/* Tab rail: horizontal scroll on mobile, vertical rail on lg */}
+        <div
+          role="tablist"
+          aria-label="FASTag tools"
+          className="flex lg:flex-col overflow-x-auto lg:overflow-visible border-b lg:border-b-0 lg:border-r border-stone-200 bg-stone-50 px-2 py-2 lg:p-3 gap-1 lg:w-60 shrink-0"
+        >
+          {tabs.map((tab, idx) => {
             const Icon = tab.icon;
             const active = activeFastagTab === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setActiveFastagTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap rounded-t-xl border-b-2 transition cursor-pointer ${
+                className={`flex items-center gap-2.5 px-3.5 py-2.5 text-xs sm:text-sm font-bold whitespace-nowrap text-left rounded-lg border-b-2 lg:border-b-0 lg:border-l-4 transition cursor-pointer ${
                   active
-                    ? 'bg-white text-[#0C0A09] border-amber-400 shadow-xs'
-                    : 'text-stone-300 border-transparent hover:text-white hover:bg-white/10'
+                    ? 'bg-white text-[#0C0A09] border-[#D97706] shadow-xs'
+                    : 'text-stone-500 border-transparent hover:text-[#0C0A09] hover:bg-white/70'
                 }`}
               >
+                <span className="hidden lg:inline font-mono text-[10px] text-stone-400">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
                 <Icon className="h-4 w-4" />
                 {tab.label}
               </button>
@@ -244,22 +254,25 @@ export const FastagHub: React.FC = () => {
           })}
         </div>
 
-        <div className="p-5 sm:p-8">
+        <div className="p-5 sm:p-8 flex-1 min-w-0">
           {/* TAB 1: QUICK RECHARGE */}
           {activeFastagTab === 'recharge' && (
             <div className="grid lg:grid-cols-12 gap-8 items-start animate-fade-in-up">
               <form onSubmit={handleRechargeSubmit} className="lg:col-span-7 space-y-5">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">
-                      Vehicle Registration Number
+                    <label className="flex items-baseline gap-2 mb-1.5 border-b border-stone-300 pb-1">
+                      <span className="font-mono text-[10px] text-stone-400">01</span>
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-stone-700">
+                        Plate
+                      </span>
                     </label>
                     <input
                       type="text"
                       value={rcRegNo}
                       onChange={(e) => setRcRegNo(e.target.value.toUpperCase())}
                       placeholder="MH12DE1433"
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono font-bold uppercase text-slate-900 focus:border-[#D97706] focus:outline-none"
+                      className="w-full rounded-md border border-stone-300 bg-white px-3.5 py-2.5 font-mono font-bold uppercase text-slate-900 focus:border-[#D97706] focus:outline-none"
                     />
                     <div className="flex flex-wrap gap-1.5 mt-1.5">
                       {vehicles.slice(0, 3).map((v) => (
@@ -279,13 +292,16 @@ export const FastagHub: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">
-                      FASTag Issuer Bank
+                    <label className="flex items-baseline gap-2 mb-1.5 border-b border-stone-300 pb-1">
+                      <span className="font-mono text-[10px] text-stone-400">02</span>
+                      <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-stone-700">
+                        Bank
+                      </span>
                     </label>
                     <select
                       value={rcBank}
                       onChange={(e) => setRcBank(e.target.value)}
-                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 bg-white focus:border-[#D97706] focus:outline-none"
+                      className="w-full rounded-md border border-stone-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 bg-white focus:border-[#D97706] focus:outline-none"
                     >
                       {ISSUER_BANKS.map((bank) => (
                         <option key={bank} value={bank}>
@@ -297,8 +313,14 @@ export const FastagHub: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-1.5">
-                    Recharge Amount (₹100 – ₹1,00,000)
+                  <label className="flex items-baseline gap-2 mb-2.5 border-b border-stone-300 pb-1">
+                    <span className="font-mono text-[10px] text-stone-400">03</span>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-stone-700">
+                      Amount
+                    </span>
+                    <span className="ml-auto font-mono text-[10px] text-stone-400">
+                      ₹100 – ₹1,00,000
+                    </span>
                   </label>
                   <div className="flex flex-wrap gap-2 mb-2.5">
                     {[500, 1000, 2000, 3000, 5000].map((amt) => (
@@ -332,8 +354,11 @@ export const FastagHub: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 mb-2">
-                    Select Payment Mode
+                  <label className="flex items-baseline gap-2 mb-2.5 border-b border-stone-300 pb-1">
+                    <span className="font-mono text-[10px] text-stone-400">04</span>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-stone-700">
+                      Pay with
+                    </span>
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {[
@@ -409,49 +434,63 @@ export const FastagHub: React.FC = () => {
 
               {/* Right Live Wallet Summary + WhatsApp Info */}
               <div className="lg:col-span-5 space-y-4">
-                <div className="rounded-2xl bg-gradient-to-br from-[#0C0A09] to-[#D97706] text-white p-5 shadow-md space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-amber-200">
-                      Live Wallet Snapshot
+                <div className="rounded-md border border-stone-300 bg-white text-slate-900 overflow-hidden">
+                  <div className="flex items-center justify-between px-4 py-2.5 border-b border-stone-300 bg-stone-50">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-stone-600">
+                      Wallet ledger
                     </span>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/15">
-                      {currentRcVehicle ? currentRcVehicle.tagStatus : 'New Lookup'}
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border border-stone-400 text-stone-700">
+                      {currentRcVehicle ? currentRcVehicle.tagStatus : 'New lookup'}
                     </span>
                   </div>
-                  <div>
-                    <p className="text-xs text-blue-200">Vehicle Number</p>
-                    <p className="text-xl font-mono font-extrabold tracking-wider">
-                      {normalizeRegNo(rcRegNo) || 'ENTER PLATE'}
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-white/15">
-                    <div>
-                      <p className="text-[11px] text-blue-200">Current Balance</p>
-                      <p className="text-2xl font-extrabold">
-                        ₹{(currentRcVehicle?.walletBalance ?? 0).toLocaleString('en-IN')}
-                      </p>
+                  <dl className="divide-y divide-dashed divide-stone-300 text-sm">
+                    <div className="flex items-baseline justify-between gap-4 px-4 py-3">
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                        Plate
+                      </dt>
+                      <dd className="font-mono font-extrabold tracking-wider text-slate-900">
+                        {normalizeRegNo(rcRegNo) || 'ENTER PLATE'}
+                      </dd>
                     </div>
-                    <div>
-                      <p className="text-[11px] text-blue-200">After Recharge</p>
-                      <p className="text-2xl font-extrabold text-emerald-300">
+                    <div className="flex items-baseline justify-between gap-4 px-4 py-3">
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                        Balance now
+                      </dt>
+                      <dd className="font-mono font-bold text-slate-900 tabular-nums">
+                        ₹{(currentRcVehicle?.walletBalance ?? 0).toLocaleString('en-IN')}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4 px-4 py-3">
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                        This credit
+                      </dt>
+                      <dd className="font-mono font-bold text-[#D97706] tabular-nums">
+                        + ₹{(Number(rcAmount) || 0).toLocaleString('en-IN')}
+                      </dd>
+                    </div>
+                    <div className="flex items-baseline justify-between gap-4 px-4 py-3 bg-stone-50">
+                      <dt className="font-mono text-[11px] font-bold uppercase tracking-wider text-stone-700">
+                        Balance after
+                      </dt>
+                      <dd className="font-mono text-xl font-extrabold text-emerald-700 tabular-nums">
                         ₹
                         {(
                           (currentRcVehicle?.walletBalance ?? 0) + (Number(rcAmount) || 0)
                         ).toLocaleString('en-IN')}
-                      </p>
+                      </dd>
                     </div>
-                  </div>
+                  </dl>
                 </div>
 
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-1.5">
-                  <div className="flex items-center gap-2 text-emerald-800 font-bold text-xs">
-                    <MessageCircle className="h-4 w-4" />
-                    Recharge via WhatsApp ChatBanking
+                <div className="rounded-md border border-dashed border-stone-300 bg-stone-50 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-stone-800 font-bold text-xs">
+                    <MessageCircle className="h-4 w-4 text-emerald-600" />
+                    Prefer chat? Top up through WhatsApp
                   </div>
-                  <p className="text-xs text-emerald-900/80 leading-relaxed">
-                    Save <strong>70-700-222-22</strong> and send <strong>"FASTag"</strong> on
-                    WhatsApp → Select <em>Recharge</em> → Confirm Amount & UPI PIN. Zero convenience
-                    fee!
+                  <p className="text-xs text-stone-600 leading-relaxed">
+                    Save <strong>70-700-222-22</strong>, message <strong>"FASTag"</strong>, pick{' '}
+                    <em>Recharge</em>, then confirm the amount with your UPI PIN. No convenience fee
+                    is charged.
                   </p>
                 </div>
               </div>

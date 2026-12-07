@@ -6,7 +6,6 @@ import {
   Zap,
   Navigation,
   CheckCircle2,
-  ArrowUpRight,
   Send,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -17,55 +16,60 @@ const B2B_SOLUTIONS = [
   {
     id: 'smart-parking',
     title: 'Smart Parking Solution',
-    speed: '3-Sec Entry',
+    speed: '3s',
+    speedLabel: 'gate cycle',
     icon: Building2,
-    desc: 'Automated boom barriers with FASTag & UPI payments, tenant-level slot allocation, and real-time occupancy dashboards.',
+    desc: 'Boom barriers that take FASTag & UPI, assign tenant bays, and stream live occupancy to your ops desk.',
   },
   {
     id: 'access-mgmt',
     title: 'Access Management System',
-    speed: '5-Sec Resident Entry',
+    speed: '5s',
+    speedLabel: 'resident pass',
     icon: ShieldCheck,
-    desc: 'Seamless RFID access for gated societies & corporate parks with flat-level vehicle inventory and live visitor logs.',
+    desc: 'RFID for gated societies & campuses with flat-wise vehicle maps and visitor trails security can audit.',
   },
   {
     id: 'fastag-charging',
     title: 'FASTag Charging Solution',
-    speed: '100% Cashless',
+    speed: '0₹',
+    speedLabel: 'cash leakage',
     icon: Zap,
-    desc: 'Accept FASTag, UPI, cards, and digital passes with automated toll-grade reconciliation and zero leakage.',
+    desc: 'Collect FASTag, UPI, cards and digital passes with toll-grade reconciliation baked into every session.',
   },
   {
     id: 'guidance',
     title: 'Parking Guidance System',
-    speed: 'Live Bay Sensors',
+    speed: 'LED',
+    speedLabel: 'bay guidance',
     icon: Navigation,
-    desc: 'Ultrasonic & LED bay indicators guiding drivers straight to open spots across malls, airports, and IT parks.',
+    desc: 'Ultrasonic sensors + overhead LEDs that steer drivers into open bays across malls, airports and IT parks.',
   },
   {
     id: 'anpr',
     title: 'ANPR Number Plate AI',
-    speed: '99.4% OCR Accuracy',
+    speed: '99%',
+    speedLabel: 'OCR hit rate',
     icon: Camera,
-    desc: 'High-resolution Automatic Number Plate Recognition cameras for barrier-free entry, enforcement, and fleet analytics.',
+    desc: 'High-res plate cameras for barrier-free entry, enforcement alerts and fleet movement analytics.',
   },
 ];
 
 const CASE_STUDIES = [
   {
     client: 'Phoenix Marketcity Mall',
-    metric: '62% Faster Entry',
-    summary: 'Eliminated weekend entry queues across 1,200+ bays using FASTag-enabled boom barriers and dynamic guidance.',
+    metric: '−62% entry wait',
+    summary: 'Weekend queues across 1,200 bays collapsed after FASTag gates + dynamic bay guidance.',
   },
   {
     client: 'Axalta Corporate Campus',
-    metric: '100% Live Visibility',
-    summary: 'Delivered real-time employee parking slot visibility and automated visitor access passes.',
+    metric: 'Live bay map',
+    summary: 'Employees see free slots in real time; visitors get auto-issued digital passes.',
   },
   {
     client: 'Emaar Palm Drive',
-    metric: 'Zero Unauthorized Entry',
-    summary: 'Automated resident vehicle access with RFID tags and instant security alerts for 1,500+ flats.',
+    metric: '0 ghost entries',
+    summary: '1,500 flats on RFID with instant security pings for unrecognized plates.',
   },
 ];
 
@@ -79,6 +83,9 @@ export const BusinessSection: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [solution, setSolution] = useState(B2B_SOLUTIONS[0].title);
   const [slotsCount, setSlotsCount] = useState('100 - 500 Slots');
+
+  const active = B2B_SOLUTIONS.find((s) => s.title === solution) || B2B_SOLUTIONS[0];
+  const ActiveIcon = active.icon;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,220 +106,308 @@ export const BusinessSection: React.FC = () => {
   };
 
   return (
-    <section id="business" className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-      {/* Impact Stats Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#0C0A09] via-[#1C1917] to-[#B45309] text-white p-8 sm:p-10 shadow-xl">
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-xs font-bold uppercase tracking-widest text-sky-300">
-            Built for Volume • Pan-India Reach
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">
-            One Platform, Millions of Smoother Journeys
-          </h2>
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-          {[
-            { num: '20 Million+', label: 'Vehicles on the Network' },
-            { num: '100 Million+', label: 'Toll Payments Processed' },
-            { num: '50 Million+', label: 'Registered Drivers' },
-            { num: '1 Million+', label: 'Parking Spots Connected' },
-          ].map((stat) => (
-            <div key={stat.label} className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
-              <p className="text-2xl sm:text-3xl font-black text-white">{stat.num}</p>
-              <p className="text-xs text-amber-200 mt-1 font-medium">{stat.label}</p>
+    <section id="business" className="relative overflow-hidden">
+      {/* Cinematic dark band */}
+      <div className="bg-[#0C0A09] text-white pt-16 pb-20">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(217,119,6,0.22),transparent_45%),radial-gradient(ellipse_at_90%_40%,rgba(255,255,255,0.06),transparent_40%)]" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative space-y-12">
+          <div className="grid lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-amber-400">
+                // campus ops stack
+              </p>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.05] max-w-2xl">
+                Gates that think.
+                <span className="block text-amber-300">Bays that talk back.</span>
+              </h2>
+              <p className="text-stone-400 text-sm sm:text-base max-w-xl leading-relaxed">
+                Hardware + software for offices, societies, malls, hotels, airports and fleet yards —
+                cashless entry without the weekend chaos.
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Business Solutions + Interactive Demo Form */}
-      <div className="grid lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-5">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-              Fastgo for Business
-            </span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-0.5">
-              Run Gates, Bays & Plates Without Cash or Queues
-            </h2>
-            <p className="text-sm text-slate-500 mt-1">
-              Built for offices, residential societies, retail complexes, hotels, airports and fleet yards.
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-3.5">
-            {B2B_SOLUTIONS.map((sol) => {
-              const Icon = sol.icon;
-              const selected = solution === sol.title;
-              return (
-                <button
-                  key={sol.id}
-                  type="button"
-                  onClick={() => setSolution(sol.title)}
-                  className={`text-left rounded-2xl border p-4 transition cursor-pointer ${
-                    selected
-                      ? 'border-[#D97706] bg-amber-50/50 shadow-sm'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
-                  }`}
+            <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+              {[
+                { num: '20M+', label: 'vehicles networked' },
+                { num: '100M+', label: 'payments cleared' },
+                { num: '50M+', label: 'drivers onboard' },
+                { num: '1M+', label: 'bays instrumented' },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-sm"
                 >
-                  <div className="flex items-center justify-between mb-2.5">
-                    <div className="h-9 w-9 rounded-xl bg-amber-100 text-[#D97706] flex items-center justify-center">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
-                      {sol.speed}
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-extrabold text-slate-900">{sol.title}</h3>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">{sol.desc}</p>
-                </button>
-              );
-            })}
+                  <p className="font-display text-2xl font-extrabold text-amber-300">{s.num}</p>
+                  <p className="text-[11px] text-stone-400 mt-0.5 uppercase tracking-wide">{s.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Case Studies Strip */}
-          <div className="grid sm:grid-cols-3 gap-3 pt-2">
+          {/* Featured solution + selector rail */}
+          <div className="grid lg:grid-cols-12 gap-4 min-h-[340px]">
+            <div className="lg:col-span-7 relative overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-br from-[#1C1917] via-[#0C0A09] to-[#292524] p-6 sm:p-8 flex flex-col justify-between">
+              <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-amber-400/20 blur-3xl" />
+              <div className="relative flex items-start justify-between gap-4">
+                <div className="h-12 w-12 rounded-2xl bg-amber-400 text-[#0C0A09] flex items-center justify-center">
+                  <ActiveIcon className="h-6 w-6" />
+                </div>
+                <div className="text-right">
+                  <p className="font-display text-5xl sm:text-6xl font-black text-white leading-none tracking-tight">
+                    {active.speed}
+                  </p>
+                  <p className="text-[11px] uppercase tracking-[0.18em] text-amber-300/90 mt-1">
+                    {active.speedLabel}
+                  </p>
+                </div>
+              </div>
+              <div className="relative mt-10 space-y-3">
+                <p className="text-xs font-bold uppercase tracking-widest text-stone-500">
+                  Active module
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+                  {active.title}
+                </h3>
+                <p className="text-sm text-stone-300 leading-relaxed max-w-lg">{active.desc}</p>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex flex-col gap-2">
+              {B2B_SOLUTIONS.map((sol, idx) => {
+                const Icon = sol.icon;
+                const selected = solution === sol.title;
+                return (
+                  <button
+                    key={sol.id}
+                    type="button"
+                    onClick={() => setSolution(sol.title)}
+                    className={`group flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left transition cursor-pointer ${
+                      selected
+                        ? 'border-amber-400 bg-amber-400 text-[#0C0A09] shadow-[0_0_0_1px_rgba(251,191,36,0.4)]'
+                        : 'border-white/10 bg-white/5 text-stone-200 hover:border-white/25 hover:bg-white/10'
+                    }`}
+                  >
+                    <span
+                      className={`font-mono text-[11px] font-bold w-6 ${
+                        selected ? 'text-[#0C0A09]/60' : 'text-stone-500'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-sm font-bold truncate">{sol.title}</span>
+                      <span
+                        className={`block text-[11px] mt-0.5 ${
+                          selected ? 'text-[#0C0A09]/70' : 'text-stone-500'
+                        }`}
+                      >
+                        {sol.speed} · {sol.speedLabel}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Case studies as film strip */}
+          <div className="grid md:grid-cols-3 gap-3">
             {CASE_STUDIES.map((cs) => (
               <div
                 key={cs.client}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-1.5"
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 hover:border-amber-400/40 transition"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold uppercase text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                    {cs.metric}
-                  </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
-                </div>
-                <h4 className="text-xs font-extrabold text-slate-900">{cs.client}</h4>
-                <p className="text-[11px] text-slate-600 leading-relaxed">{cs.summary}</p>
+                <p className="font-mono text-xs font-bold text-amber-400">{cs.metric}</p>
+                <h4 className="text-sm font-extrabold text-white mt-2">{cs.client}</h4>
+                <p className="text-xs text-stone-400 mt-1.5 leading-relaxed">{cs.summary}</p>
               </div>
             ))}
           </div>
         </div>
-
-        {/* Right Enterprise Lead Form */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-lg p-6 space-y-4">
-          <div>
-            <h3 className="text-lg font-extrabold text-slate-900">
-              Tell Us About Your Site
-            </h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Book a walkthrough of the gate hardware and the control dashboard.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-1.5">
-            {(['Corporates', 'Societies', 'Malls/Hotels', 'Parking owners'] as const).map((seg) => (
-              <button
-                key={seg}
-                type="button"
-                onClick={() => setSegment(seg)}
-                className={`py-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
-                  segment === seg
-                    ? 'bg-[#0C0A09] text-white border-[#0C0A09]'
-                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-                }`}
-              >
-                {seg}
-              </button>
-            ))}
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-3">
-            <input
-              type="text"
-              required
-              value={companyName}
-              onChange={(e) => setCompanyName(e.target.value)}
-              placeholder="Organization / Society / Mall Name"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#D97706] focus:outline-none"
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <input
-                type="text"
-                required
-                value={contactName}
-                onChange={(e) => setContactName(e.target.value)}
-                placeholder="Your Full Name"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#D97706] focus:outline-none"
-              />
-              <input
-                type="tel"
-                required
-                maxLength={10}
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                placeholder="Phone (10 digits)"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-[#D97706] focus:outline-none"
-              />
-            </div>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Work Email Address"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#D97706] focus:outline-none"
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <select
-                value={solution}
-                onChange={(e) => setSolution(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold bg-white"
-              >
-                {B2B_SOLUTIONS.map((s) => (
-                  <option key={s.id} value={s.title}>
-                    {s.title}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={slotsCount}
-                onChange={(e) => setSlotsCount(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-semibold bg-white"
-              >
-                <option>Under 100 Slots</option>
-                <option>100 - 500 Slots</option>
-                <option>500 - 2,000 Slots</option>
-                <option>2,000+ Enterprise</option>
-              </select>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-[#D97706] hover:bg-[#D97706] text-white py-3 text-sm font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer transition"
-            >
-              <Send className="h-4 w-4" />
-              Request Enterprise Demo
-            </button>
-          </form>
-
-          {businessLeads.length > 0 && (
-            <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800 flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>
-                Latest Inquiry: <strong>{businessLeads[0].leadId}</strong> ({businessLeads[0].companyName})
-              </span>
-            </div>
-          )}
-        </div>
       </div>
 
-      {/* Trusted Clients Marquee */}
-      <div className="border-y border-slate-200 py-6 overflow-hidden">
-        <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
-          Teams Already Running on Fastgo
-        </p>
-        <div className="overflow-hidden relative">
-          <div className="animate-marquee flex items-center gap-8">
-            {[...CLIENT_NAMES, ...CLIENT_NAMES].map((client, i) => (
-              <span
-                key={`${client}-${i}`}
-                className="text-sm sm:text-base font-extrabold text-slate-400 hover:text-[#D97706] transition whitespace-nowrap px-4 py-1.5 rounded-lg bg-white border border-slate-200/70"
-              >
-                {client}
-              </span>
-            ))}
+      {/* Work-order intake — not a generic white lead card */}
+      <div className="bg-[#E7E5E4] pb-16 pt-4 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-0 overflow-hidden rounded-[1.5rem] border border-[#0C0A09] bg-[#FAFAF9] shadow-[16px_16px_0_0_#D97706]">
+            {/* Ticket stub */}
+            <div className="lg:col-span-4 bg-[#0C0A09] text-white p-6 sm:p-8 flex flex-col justify-between gap-8 relative">
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 hidden lg:flex flex-col gap-3">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <span key={i} className="h-3 w-3 rounded-full bg-[#E7E5E4]" />
+                ))}
+              </div>
+              <div className="space-y-4">
+                <p className="font-mono text-[10px] tracking-[0.25em] uppercase text-amber-400">
+                  Work order · FASTgo OPS
+                </p>
+                <h3 className="font-display text-3xl font-extrabold leading-tight">
+                  Request a
+                  <span className="block text-amber-300">site walkthrough</span>
+                </h3>
+                <p className="text-sm text-stone-400 leading-relaxed">
+                  We bring the boom-barrier kit + live dashboard. You bring the property plans.
+                </p>
+              </div>
+              <div className="space-y-3 border-t border-white/10 pt-4">
+                <p className="text-[10px] uppercase tracking-widest text-stone-500">Site type</p>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {(['Corporates', 'Societies', 'Malls/Hotels', 'Parking owners'] as const).map(
+                    (seg, i) => (
+                      <button
+                        key={seg}
+                        type="button"
+                        onClick={() => setSegment(seg)}
+                        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-xs font-bold transition cursor-pointer ${
+                          segment === seg
+                            ? 'bg-amber-400 text-[#0C0A09]'
+                            : 'bg-white/5 text-stone-300 hover:bg-white/10'
+                        }`}
+                      >
+                        <span className="font-mono opacity-60">0{i + 1}</span>
+                        {seg}
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Form body */}
+            <div className="lg:col-span-8 p-6 sm:p-8">
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <label className="block space-y-1.5 sm:col-span-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      Property name
+                    </span>
+                    <input
+                      type="text"
+                      required
+                      value={companyName}
+                      onChange={(e) => setCompanyName(e.target.value)}
+                      placeholder="e.g. Horizon Tech Park"
+                      className="w-full border-0 border-b-2 border-stone-300 bg-transparent px-0 py-2.5 text-sm font-semibold text-[#0C0A09] placeholder:text-stone-400 focus:border-[#D97706] focus:outline-none rounded-none"
+                    />
+                  </label>
+                  <label className="block space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      Point of contact
+                    </span>
+                    <input
+                      type="text"
+                      required
+                      value={contactName}
+                      onChange={(e) => setContactName(e.target.value)}
+                      placeholder="Full name"
+                      className="w-full border-0 border-b-2 border-stone-300 bg-transparent px-0 py-2.5 text-sm font-semibold text-[#0C0A09] placeholder:text-stone-400 focus:border-[#D97706] focus:outline-none rounded-none"
+                    />
+                  </label>
+                  <label className="block space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      Mobile
+                    </span>
+                    <input
+                      type="tel"
+                      required
+                      maxLength={10}
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+                      placeholder="10-digit number"
+                      className="w-full border-0 border-b-2 border-stone-300 bg-transparent px-0 py-2.5 text-sm font-mono font-semibold text-[#0C0A09] placeholder:text-stone-400 focus:border-[#D97706] focus:outline-none rounded-none"
+                    />
+                  </label>
+                  <label className="block space-y-1.5 sm:col-span-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      Work email
+                    </span>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.in"
+                      className="w-full border-0 border-b-2 border-stone-300 bg-transparent px-0 py-2.5 text-sm font-semibold text-[#0C0A09] placeholder:text-stone-400 focus:border-[#D97706] focus:outline-none rounded-none"
+                    />
+                  </label>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4 pt-2">
+                  <label className="block space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      Module
+                    </span>
+                    <select
+                      value={solution}
+                      onChange={(e) => setSolution(e.target.value)}
+                      className="w-full rounded-none border-2 border-[#0C0A09] bg-white px-3 py-2.5 text-xs font-bold text-[#0C0A09]"
+                    >
+                      {B2B_SOLUTIONS.map((s) => (
+                        <option key={s.id} value={s.title}>
+                          {s.title}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="block space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-stone-500">
+                      Bay count
+                    </span>
+                    <select
+                      value={slotsCount}
+                      onChange={(e) => setSlotsCount(e.target.value)}
+                      className="w-full rounded-none border-2 border-[#0C0A09] bg-white px-3 py-2.5 text-xs font-bold text-[#0C0A09]"
+                    >
+                      <option>Under 100 Slots</option>
+                      <option>100 - 500 Slots</option>
+                      <option>500 - 2,000 Slots</option>
+                      <option>2,000+ Enterprise</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-dashed border-stone-300">
+                  <p className="text-[11px] text-stone-500 max-w-xs">
+                    Submitting opens a demo ticket for <strong className="text-[#0C0A09]">{segment}</strong>{' '}
+                    · <strong className="text-[#0C0A09]">{solution}</strong>
+                  </p>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center gap-2 rounded-none bg-[#D97706] hover:bg-[#B45309] text-white px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide cursor-pointer transition"
+                  >
+                    <Send className="h-4 w-4" />
+                    File demo ticket
+                  </button>
+                </div>
+              </form>
+
+              {businessLeads.length > 0 && (
+                <div className="mt-5 rounded-lg bg-[#0C0A09] text-amber-200 p-3 text-xs font-mono flex items-center gap-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
+                  <span>
+                    TICKET {businessLeads[0].leadId} logged for {businessLeads[0].companyName}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-10 border-y border-stone-300 py-6 overflow-hidden">
+            <p className="text-center text-xs font-bold uppercase tracking-widest text-stone-500 mb-4">
+              Teams already running on Fastgo
+            </p>
+            <div className="overflow-hidden relative">
+              <div className="animate-marquee flex items-center gap-8">
+                {[...CLIENT_NAMES, ...CLIENT_NAMES].map((client, i) => (
+                  <span
+                    key={`${client}-${i}`}
+                    className="text-sm sm:text-base font-extrabold text-stone-400 hover:text-[#D97706] transition whitespace-nowrap px-4 py-1.5 bg-[#FAFAF9] border border-stone-300"
+                  >
+                    {client}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -10,174 +10,139 @@ import {
   Droplets,
   KeyRound,
   RefreshCw,
-  ArrowRight,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-
-interface ShortcutItem {
-  title: string;
-  subtitle: string;
-  badge: string;
-  icon: React.ComponentType<{ className?: string }>;
-  onClick: () => void;
-}
-
-interface ShortcutGroup {
-  id: string;
-  heading: string;
-  blurb: string;
-  items: ShortcutItem[];
-}
 
 export const QuickServicesGrid: React.FC = () => {
   const { jumpToFastagTab, jumpToServiceTab } = useApp();
 
-  const groups: ShortcutGroup[] = [
+  const tiles = [
     {
-      id: 'on-the-road',
-      heading: 'On the road',
-      blurb: 'Tolls, fines and paperwork that follow you while you drive.',
-      items: [
-        {
-          title: 'Fund your tag',
-          subtitle: 'Add balance through UPI, QR or card in a few taps',
-          badge: 'Same minute',
-          icon: Zap,
-          onClick: () => jumpToFastagTab('recharge'),
-        },
-        {
-          title: 'Yearly highway pass',
-          subtitle: 'One ₹3,000 payment covers up to 200 trips',
-          badge: 'Save on tolls',
-          icon: Sparkles,
-          onClick: () => jumpToFastagTab('annual-pass'),
-        },
-        {
-          title: 'Wallet autopilot',
-          subtitle: 'Refill automatically when your balance runs low',
-          badge: 'Set & forget',
-          icon: RefreshCw,
-          onClick: () => jumpToFastagTab('auto-recharge'),
-        },
-        {
-          title: 'Challan lookup',
-          subtitle: 'Search pending fines by plate number and settle them',
-          badge: 'Pay online',
-          icon: FileWarning,
-          onClick: () => jumpToServiceTab('challan'),
-        },
-        {
-          title: 'Registration snapshot',
-          subtitle: 'RC, fitness and pollution certificate validity',
-          badge: 'Records',
-          icon: Car,
-          onClick: () => jumpToServiceTab('rto'),
-        },
-        {
-          title: 'Cover quote',
-          subtitle: 'Compare motor insurance options for your car',
-          badge: 'Quotes',
-          icon: Shield,
-          onClick: () => jumpToServiceTab('rto'),
-        },
-      ],
+      title: 'Wallet credit',
+      hint: 'UPI · QR · Card',
+      tone: 'bg-amber-400 text-[#0C0A09]',
+      icon: Zap,
+      onClick: () => jumpToFastagTab('recharge'),
+      wide: true,
     },
     {
-      id: 'at-the-property',
-      heading: 'At the property',
-      blurb: 'Parking bays, car care and financing once you have arrived.',
-      items: [
-        {
-          title: 'Reserve a bay',
-          subtitle: 'Hold a spot at malls, airports and tech parks ahead of time',
-          badge: 'Pre-book',
-          icon: ParkingSquare,
-          onClick: () => jumpToServiceTab('parking'),
-        },
-        {
-          title: 'Doorstep wash',
-          subtitle: 'Waterless foam clean at your parking slot',
-          badge: 'From ₹299',
-          icon: Droplets,
-          onClick: () => jumpToServiceTab('services'),
-        },
-        {
-          title: 'Valet on call',
-          subtitle: 'Trained drivers for events, hotels and busy venues',
-          badge: 'Vetted crew',
-          icon: KeyRound,
-          onClick: () => jumpToServiceTab('services'),
-        },
-        {
-          title: 'EMI planner',
-          subtitle: 'Estimate monthly instalments before you buy a car',
-          badge: 'Calculator',
-          icon: BadgeIndianRupee,
-          onClick: () => jumpToServiceTab('services'),
-        },
-      ],
+      title: 'Year pass',
+      hint: '₹3,000 / 200 trips',
+      tone: 'bg-[#1C1917] text-amber-200',
+      icon: Sparkles,
+      onClick: () => jumpToFastagTab('annual-pass'),
+      wide: false,
+    },
+    {
+      title: 'Autopilot refill',
+      hint: 'Never hit blacklist',
+      tone: 'bg-white text-[#0C0A09] border border-stone-300',
+      icon: RefreshCw,
+      onClick: () => jumpToFastagTab('auto-recharge'),
+      wide: false,
+    },
+    {
+      title: 'Fine desk',
+      hint: 'Find & settle',
+      tone: 'bg-rose-600 text-white',
+      icon: FileWarning,
+      onClick: () => jumpToServiceTab('challan'),
+      wide: false,
+    },
+    {
+      title: 'RC vault',
+      hint: 'Fitness · PUCC',
+      tone: 'bg-stone-200 text-[#0C0A09]',
+      icon: Car,
+      onClick: () => jumpToServiceTab('rto'),
+      wide: false,
+    },
+    {
+      title: 'Policy quote',
+      hint: 'Motor cover options',
+      tone: 'bg-[#292524] text-stone-100',
+      icon: Shield,
+      onClick: () => jumpToServiceTab('rto'),
+      wide: false,
+    },
+    {
+      title: 'Bay hold',
+      hint: 'Malls & airports',
+      tone: 'bg-white text-[#0C0A09] border border-amber-300',
+      icon: ParkingSquare,
+      onClick: () => jumpToServiceTab('parking'),
+      wide: true,
+    },
+    {
+      title: 'Foam wash',
+      hint: 'From ₹299',
+      tone: 'bg-sky-700 text-white',
+      icon: Droplets,
+      onClick: () => jumpToServiceTab('services'),
+      wide: false,
+    },
+    {
+      title: 'Valet call',
+      hint: 'Events & hotels',
+      tone: 'bg-stone-800 text-amber-100',
+      icon: KeyRound,
+      onClick: () => jumpToServiceTab('services'),
+      wide: false,
+    },
+    {
+      title: 'EMI sketch',
+      hint: 'Loan planner',
+      tone: 'bg-orange-100 text-orange-950',
+      icon: BadgeIndianRupee,
+      onClick: () => jumpToServiceTab('services'),
+      wide: false,
     },
   ];
 
-  let runningIndex = 0;
-
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div className="mb-8 max-w-2xl">
-        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D97706]">
-          Shortcut Index
-        </span>
-        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-1">
-          Pick a task, we will open the right desk
-        </h2>
-        <p className="text-sm text-[#78716C] mt-1.5">
-          Each line below jumps straight to the matching workflow higher up the page.
-        </p>
-      </div>
-
-      <div className="space-y-10">
-        {groups.map((group) => (
-          <div key={group.id} className="grid lg:grid-cols-12 gap-4 lg:gap-8">
-            <div className="lg:col-span-3">
-              <h3 className="font-display text-lg font-bold text-[#0C0A09] border-l-4 border-[#D97706] pl-3">
-                {group.heading}
-              </h3>
-              <p className="text-xs text-[#78716C] mt-2 pl-4 leading-relaxed">{group.blurb}</p>
-            </div>
-
-            <ul className="lg:col-span-9 divide-y divide-[#E7E5E4] rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden">
-              {group.items.map((item) => {
-                runningIndex += 1;
-                const Icon = item.icon;
-                const indexLabel = String(runningIndex).padStart(2, '0');
-                return (
-                  <li key={item.title}>
-                    <button
-                      type="button"
-                      onClick={item.onClick}
-                      className="group w-full flex items-center gap-4 px-4 py-3.5 text-left hover:bg-amber-50/60 transition cursor-pointer"
-                    >
-                      <span className="font-display text-sm font-bold text-[#A8A29E] group-hover:text-[#D97706] w-7 shrink-0 tabular-nums">
-                        {indexLabel}
-                      </span>
-                      <span className="h-9 w-9 shrink-0 rounded-lg bg-[#F5F5F4] text-[#44403C] flex items-center justify-center group-hover:bg-[#D97706] group-hover:text-white transition">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="flex-1 min-w-0">
-                        <span className="block text-sm font-bold text-[#0C0A09]">{item.title}</span>
-                        <span className="block text-xs text-[#78716C] mt-0.5">{item.subtitle}</span>
-                      </span>
-                      <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-md border border-[#E7E5E4] text-[#57534E] group-hover:border-amber-300 group-hover:text-[#B45309] transition">
-                        {item.badge}
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[#A8A29E] group-hover:text-[#D97706] group-hover:translate-x-0.5 transition" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+    <section className="relative py-16 bg-[#F5F5F4] overflow-hidden">
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[radial-gradient(circle_at_top_right,rgba(217,119,6,0.12),transparent_55%)]" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8">
+          <div>
+            <p className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#D97706]">
+              // switchboard
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0C0A09] mt-1 max-w-lg leading-tight">
+              Tap a tile. Land on the exact workflow.
+            </h2>
           </div>
-        ))}
+          <p className="text-sm text-[#78716C] max-w-sm lg:text-right">
+            No menus to hunt through — each tile scrolls you to the live form already waiting above.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 auto-rows-[140px]">
+          {tiles.map((tile) => {
+            const Icon = tile.icon;
+            return (
+              <button
+                key={tile.title}
+                type="button"
+                onClick={tile.onClick}
+                className={`group relative overflow-hidden rounded-2xl p-4 text-left transition hover:-translate-y-1 hover:shadow-xl cursor-pointer ${
+                  tile.wide ? 'md:col-span-2' : ''
+                } ${tile.tone}`}
+              >
+                <Icon className="h-7 w-7 opacity-80 mb-auto" />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <p className="font-display text-base sm:text-lg font-extrabold leading-tight">
+                    {tile.title}
+                  </p>
+                  <p className="text-[11px] sm:text-xs mt-1 opacity-80">{tile.hint}</p>
+                </div>
+                <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wider opacity-0 group-hover:opacity-70 transition">
+                  Open →
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
