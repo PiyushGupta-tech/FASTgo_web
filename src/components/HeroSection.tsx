@@ -75,9 +75,9 @@ export const HeroSection: React.FC = () => {
               </p>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-[-0.03em] leading-[1.12] text-white max-w-xl">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold italic tracking-[-0.03em] leading-[1.12] text-white max-w-xl">
               Stop juggling five apps.{' '}
-              <span className="text-amber-300">
+              <span className="text-amber-300 italic">
                 Run your plate from one command strip.
               </span>
             </h1>
