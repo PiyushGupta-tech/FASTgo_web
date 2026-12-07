@@ -64,20 +64,20 @@ export const HeroSection: React.FC = () => {
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           {/* Marketing copy — sits right on desktop */}
           <div className="lg:col-span-6 lg:order-2 space-y-7 animate-rise-in">
-            <div className="space-y-3">
-              <p className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-none">
-                FASTgo
+            <div className="space-y-4">
+              <p className="font-display text-5xl sm:text-6xl lg:text-7xl font-black tracking-[-0.04em] text-white leading-[0.9]">
+                FAST<span className="text-amber-400">go</span>
               </p>
-              <p className="text-amber-300 text-sm font-semibold">
+              <p className="font-display text-sm sm:text-base font-bold tracking-wide text-amber-200/95 uppercase">
                 {accountMode === 'corporate'
                   ? 'Fleet control for shared wallets & bulk tag rollout'
                   : 'Your roadside operations layer for Indian vehicles'}
               </p>
             </div>
 
-            <h1 className="font-display text-2xl sm:text-3xl lg:text-[2.6rem] font-bold tracking-tight leading-[1.15] text-stone-100 max-w-xl">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-[-0.03em] leading-[1.12] text-white max-w-xl">
               Stop juggling five apps.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-orange-300">
+              <span className="text-amber-300">
                 Run your plate from one command strip.
               </span>
             </h1>
