@@ -54,38 +54,40 @@ export const FeesFaqSupport: React.FC = () => {
     <section id="fees-faq" className="bg-[#FAFAF9]/80 border-t border-[#E7E5E4] py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* Schedule of Fees & Charges */}
-        <div className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div className="space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#D97706]">
-                // rate card
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#D97706]">
+                // billing matrix
               </p>
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-1 flex items-center gap-2">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-1.5 flex items-center gap-2">
                 <FileSpreadsheet className="h-6 w-6 text-[#D97706]" />
-                Issuance fees by vehicle class
+                NETC tag issuance and deposit schedule
               </h2>
             </div>
-            <p className="text-xs text-stone-500 max-w-xs sm:text-right">
-              Deposit comes back when you close the tag. No yearly maintenance charge.
-            </p>
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 max-w-sm">
+              <p className="text-[11px] text-amber-900 leading-relaxed">
+                Security deposit is refundable at closure. No annual maintenance fee is charged.
+              </p>
+            </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <div className="bg-white rounded-2xl border border-stone-300 shadow-sm overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#0C0A09] text-white text-xs uppercase">
+              <thead className="bg-[#0C0A09] text-white text-[11px] uppercase tracking-wide">
                 <tr>
-                  <th className="px-4 py-3.5">Class</th>
+                  <th className="px-4 py-3.5">Class Code</th>
                   <th className="px-4 py-3.5">Vehicle Category</th>
-                  <th className="px-4 py-3.5">Tag Color</th>
-                  <th className="px-4 py-3.5 text-right">Issuance Fee</th>
+                  <th className="px-4 py-3.5">Tag Band</th>
+                  <th className="px-4 py-3.5 text-right">Issuance</th>
                   <th className="px-4 py-3.5 text-right">Security Deposit</th>
-                  <th className="px-4 py-3.5 text-right">Min. Initial Balance</th>
-                  <th className="px-4 py-3.5 text-center">Channel</th>
+                  <th className="px-4 py-3.5 text-right">Starting Balance</th>
+                  <th className="px-4 py-3.5 text-center">Fulfilment</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-stone-200">
                 {VEHICLE_CLASS_FEES.map((row) => (
-                  <tr key={row.code} className="hover:bg-slate-50 transition">
+                  <tr key={row.code} className="hover:bg-amber-50/30 transition">
                     <td className="px-4 py-3 font-mono font-bold text-[#D97706]">{row.code}</td>
                     <td className="px-4 py-3">
                       <p className="font-bold text-slate-900">{row.name}</p>
@@ -100,8 +102,8 @@ export const FeesFaqSupport: React.FC = () => {
                         {row.tagColor}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right font-semibold">₹{row.issuanceFee}</td>
-                    <td className="px-4 py-3 text-right font-semibold">₹{row.securityDeposit}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-[#0C0A09]">₹{row.issuanceFee}</td>
+                    <td className="px-4 py-3 text-right font-semibold text-[#0C0A09]">₹{row.securityDeposit}</td>
                     <td className="px-4 py-3 text-right font-bold text-emerald-700">
                       ₹{row.minBalance}
                     </td>
@@ -110,7 +112,7 @@ export const FeesFaqSupport: React.FC = () => {
                         className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                           row.onlineEligible
                             ? 'bg-emerald-100 text-emerald-800'
-                            : 'bg-slate-100 text-slate-600'
+                            : 'bg-stone-100 text-stone-600'
                         }`}
                       >
                         {row.onlineEligible ? 'Online + Branch' : 'Branch / Fleet'}
@@ -121,6 +123,9 @@ export const FeesFaqSupport: React.FC = () => {
               </tbody>
             </table>
           </div>
+          <p className="text-[11px] text-stone-500">
+            Indicative schedule for demo purposes. Issuer-bank or regulatory updates may revise fee slabs.
+          </p>
         </div>
 
         {/* Knowledge base + dispute intake */}
