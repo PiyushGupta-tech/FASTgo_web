@@ -70,32 +70,47 @@
   animation-play-state: paused;
 }
 
-@keyframes goGradientFlow {
+@keyframes goPulse {
   0%,
   100% {
-    background-position: 0% 50%;
+    opacity: 0.45;
+    transform: scale(0.92);
   }
   50% {
-    background-position: 100% 50%;
+    opacity: 1;
+    transform: scale(1.08);
   }
 }
 
-.logo-go-gradient {
-  background: linear-gradient(90deg, #d97706, #f59e0b, #fbbf24, #d97706);
-  background-size: 220% 220%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goGradientFlow 4.5s ease infinite;
+.logo-go-dot {
+  transform-origin: 26px 45px;
+  animation: goPulse 2.4s ease-in-out infinite;
 }
 
-.logo-go-gradient-dark {
-  background: linear-gradient(90deg, #fbbf24, #fcd34d, #fdba74, #fbbf24);
-  background-size: 220% 220%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goGradientFlow 4.5s ease infinite;
+@keyframes signalPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.logo-signal-arc {
+  animation: signalPulse 2.2s ease-in-out infinite;
+}
+
+.logo-signal-arc-2 {
+  animation: signalPulse 2.2s ease-in-out 0.35s infinite;
+}
+
+.logo-chevron-glide {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .logo-chevron-glide {
+  transform: translateX(1.5px);
 }
 
 .hero-mesh {
