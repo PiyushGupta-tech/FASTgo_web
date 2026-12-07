@@ -48,7 +48,7 @@ export const CustomerPortalModal: React.FC = () => {
     setGeneratedOtp(code);
     setOtpInput(code);
     setOtpSent(true);
-    addToast('info', 'Portal Login OTP', `Your Customer Portal OTP is ${code} (auto-filled for quick login).`);
+    addToast('info', 'Desk login OTP', `Your desk OTP is ${code} (auto-filled for quick login).`);
   };
 
   const handleVerifyOtp = (e: React.FormEvent) => {
@@ -70,10 +70,10 @@ export const CustomerPortalModal: React.FC = () => {
         <div className="bg-gradient-to-r from-[#0C0A09] to-[#D97706] px-6 py-4 text-white flex items-center justify-between">
           <div>
             <p className="text-[11px] uppercase tracking-wider text-amber-200 font-semibold">
-              Self-Service NETC FASTag Portal
+              FASTgo Driver Desk
             </p>
             <h3 className="text-lg font-extrabold">
-              {session.isLoggedIn ? `Welcome, ${session.name}` : 'Customer Portal OTP Login'}
+              {session.isLoggedIn ? `Welcome, ${session.name}` : 'Sign in to your desk'}
             </h3>
           </div>
           <div className="flex items-center gap-2">

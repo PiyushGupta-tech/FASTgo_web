@@ -13,43 +13,43 @@ export const Footer: React.FC = () => {
           <div className="space-y-3">
             <FastgoLogo variant="dark" size="sm" />
             <p className="text-xs text-slate-400 leading-relaxed">
-              Unified NETC FASTag, E-Challan, Smart Parking & Vahan Vehicle Services super-portal
-              for Indian car owners and enterprise fleets.
+              Fastgo keeps toll tags funded, fines cleared and parking sorted, so everyday drivers
+              and fleet desks spend less time on admin and more time on the road.
             </p>
             <div className="inline-flex items-center gap-1.5 text-[11px] text-emerald-300 font-semibold">
               <ShieldCheck className="h-4 w-4" />
-              256-Bit SSL Encrypted • NPCI NETC Compliant
+              Encrypted sessions • NETC-aligned processes
             </div>
           </div>
 
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-              FASTag Services
+              Toll Tag Tools
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button onClick={() => jumpToFastagTab('recharge')} className="hover:text-white cursor-pointer">
-                  Quick FASTag Recharge
+                  Top up a tag
                 </button>
               </li>
               <li>
                 <button onClick={() => jumpToFastagTab('apply')} className="hover:text-white cursor-pointer">
-                  Buy / Apply New FASTag
+                  Order a new tag
                 </button>
               </li>
               <li>
                 <button onClick={() => jumpToFastagTab('annual-pass')} className="hover:text-white cursor-pointer">
-                  NHAI ₹3,000 Annual Pass
+                  ₹3,000 yearly highway pass
                 </button>
               </li>
               <li>
                 <button onClick={() => jumpToFastagTab('auto-recharge')} className="hover:text-white cursor-pointer">
-                  Auto-Recharge Mandate
+                  Wallet autopilot
                 </button>
               </li>
               <li>
                 <button onClick={() => jumpToFastagTab('kyc')} className="hover:text-white cursor-pointer">
-                  Video-KYC & Unblock FASTag
+                  KYC desk & tag unblock
                 </button>
               </li>
             </ul>
@@ -57,32 +57,32 @@ export const Footer: React.FC = () => {
 
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-              Car Owner Suite
+              Driver Toolkit
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <button onClick={() => jumpToServiceTab('challan')} className="hover:text-white cursor-pointer">
-                  E-Challan Check & Pay
+                  Challan lookup & payment
                 </button>
               </li>
               <li>
                 <button onClick={() => jumpToServiceTab('parking')} className="hover:text-white cursor-pointer">
-                  Smart Mall & Airport Parking
+                  Mall & airport parking
                 </button>
               </li>
               <li>
                 <button onClick={() => jumpToServiceTab('rto')} className="hover:text-white cursor-pointer">
-                  Vehicle Owner & RTO Details
+                  RC & registration details
                 </button>
               </li>
               <li>
                 <button onClick={() => jumpToServiceTab('services')} className="hover:text-white cursor-pointer">
-                  Car Wash & Loan EMI Calculator
+                  Car care & EMI planner
                 </button>
               </li>
               <li>
                 <button onClick={() => setIsPortalOpen(true)} className="hover:text-white cursor-pointer">
-                  Customer Self-Service Portal
+                  My Desk (account)
                 </button>
               </li>
             </ul>
@@ -90,31 +90,31 @@ export const Footer: React.FC = () => {
 
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
-              Support & Helplines
+              Reach Us
             </h4>
             <ul className="space-y-2 text-xs text-slate-400">
               <li>
-                Toll-Free Support: <strong className="text-white">1800-120-1243</strong>
+                Toll-free line: <strong className="text-white">1800-120-1243</strong>
               </li>
               <li>
-                Missed Call Balance: <strong className="text-white">720-805-3999</strong>
+                Missed-call balance: <strong className="text-white">720-805-3999</strong>
               </li>
               <li>
-                WhatsApp Recharge: <strong className="text-white">70-700-222-22</strong>
+                WhatsApp top-up: <strong className="text-white">70-700-222-22</strong>
               </li>
               <li>
-                NHAI Toll Helpline: <strong className="text-amber-300">1033 (24×7)</strong>
+                Highway helpline: <strong className="text-amber-300">1033 (24×7)</strong>
               </li>
               <li>
-                Email: <strong className="text-white">support@fastgo.in</strong>
+                Write to us: <strong className="text-white">support@fastgo.in</strong>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
-          <p>© {new Date().getFullYear()} Fastgo NETC Auto Portal. All rights reserved.</p>
-          <p>Built for Indian car owners — NETC FASTag, parking & RTO tools.</p>
+          <p>© {new Date().getFullYear()} Fastgo. All rights reserved.</p>
+          <p>Made for Indian roads: tolls, parking and paperwork, simplified.</p>
         </div>
       </div>
     </footer>

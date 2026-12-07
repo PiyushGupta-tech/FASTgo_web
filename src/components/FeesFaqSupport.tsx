@@ -58,11 +58,11 @@ export const FeesFaqSupport: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-                Transparent Banking Tariffs
+                Know the Cost Upfront
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-0.5 flex items-center gap-2">
                 <FileSpreadsheet className="h-6 w-6 text-[#D97706]" />
-                NETC FASTag Fees & Security Deposit Schedule
+                Tag Pricing & Refundable Deposit Chart
               </h2>
             </div>
             <p className="text-xs text-slate-500">
@@ -129,10 +129,10 @@ export const FeesFaqSupport: React.FC = () => {
           <div className="lg:col-span-7 space-y-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-                Find Answers
+                Quick Answers
               </span>
               <h3 className="font-display text-2xl font-extrabold text-[#0C0A09] mt-0.5">
-                Frequently Asked Questions
+                Questions Drivers Ask Us Most
               </h3>
             </div>
 

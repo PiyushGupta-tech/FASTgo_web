@@ -10,139 +10,174 @@ import {
   Droplets,
   KeyRound,
   RefreshCw,
+  ArrowRight,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+
+interface ShortcutItem {
+  title: string;
+  subtitle: string;
+  badge: string;
+  icon: React.ComponentType<{ className?: string }>;
+  onClick: () => void;
+}
+
+interface ShortcutGroup {
+  id: string;
+  heading: string;
+  blurb: string;
+  items: ShortcutItem[];
+}
 
 export const QuickServicesGrid: React.FC = () => {
   const { jumpToFastagTab, jumpToServiceTab } = useApp();
 
-  const items = [
+  const groups: ShortcutGroup[] = [
     {
-      title: 'FASTag Recharge',
-      subtitle: 'UPI, QR & Cards',
-      badge: 'Instant',
-      icon: Zap,
-      color: 'bg-amber-50 text-[#D97706] border-blue-100',
-      onClick: () => jumpToFastagTab('recharge'),
+      id: 'on-the-road',
+      heading: 'On the road',
+      blurb: 'Tolls, fines and paperwork that follow you while you drive.',
+      items: [
+        {
+          title: 'Fund your tag',
+          subtitle: 'Add balance through UPI, QR or card in a few taps',
+          badge: 'Same minute',
+          icon: Zap,
+          onClick: () => jumpToFastagTab('recharge'),
+        },
+        {
+          title: 'Yearly highway pass',
+          subtitle: 'One ₹3,000 payment covers up to 200 trips',
+          badge: 'Save on tolls',
+          icon: Sparkles,
+          onClick: () => jumpToFastagTab('annual-pass'),
+        },
+        {
+          title: 'Wallet autopilot',
+          subtitle: 'Refill automatically when your balance runs low',
+          badge: 'Set & forget',
+          icon: RefreshCw,
+          onClick: () => jumpToFastagTab('auto-recharge'),
+        },
+        {
+          title: 'Challan lookup',
+          subtitle: 'Search pending fines by plate number and settle them',
+          badge: 'Pay online',
+          icon: FileWarning,
+          onClick: () => jumpToServiceTab('challan'),
+        },
+        {
+          title: 'Registration snapshot',
+          subtitle: 'RC, fitness and pollution certificate validity',
+          badge: 'Records',
+          icon: Car,
+          onClick: () => jumpToServiceTab('rto'),
+        },
+        {
+          title: 'Cover quote',
+          subtitle: 'Compare motor insurance options for your car',
+          badge: 'Quotes',
+          icon: Shield,
+          onClick: () => jumpToServiceTab('rto'),
+        },
+      ],
     },
     {
-      title: 'E-Challan',
-      subtitle: 'Check & Pay Online',
-      badge: 'Parivahan',
-      icon: FileWarning,
-      color: 'bg-amber-50 text-amber-700 border-amber-100',
-      onClick: () => jumpToServiceTab('challan'),
-    },
-    {
-      title: 'Smart Parking',
-      subtitle: 'Book Malls & Airports',
-      badge: '3s Entry',
-      icon: ParkingSquare,
-      color: 'bg-amber-50 text-[#D97706] border-amber-100',
-      onClick: () => jumpToServiceTab('parking'),
-    },
-    {
-      title: 'Annual Pass',
-      subtitle: '200 Trips @ ₹3,000',
-      badge: 'NHAI New',
-      icon: Sparkles,
-      color: 'bg-amber-50 text-amber-700 border-amber-100',
-      onClick: () => jumpToFastagTab('annual-pass'),
-    },
-    {
-      title: 'Vehicle Owner',
-      subtitle: 'RTO, RC & PUCC',
-      badge: 'Vahan',
-      icon: Car,
-      color: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-      onClick: () => jumpToServiceTab('rto'),
-    },
-    {
-      title: 'Auto-Recharge',
-      subtitle: 'Zero Blacklist Risk',
-      badge: 'UPI Autopay',
-      icon: RefreshCw,
-      color: 'bg-sky-50 text-sky-700 border-sky-100',
-      onClick: () => jumpToFastagTab('auto-recharge'),
-    },
-    {
-      title: 'Car Insurance',
-      subtitle: 'Instant Policy Quote',
-      badge: 'Save 65%',
-      icon: Shield,
-      color: 'bg-amber-50 text-amber-700 border-amber-100',
-      onClick: () => jumpToServiceTab('rto'),
-    },
-    {
-      title: 'Car Wash',
-      subtitle: 'Doorstep Foam Spa',
-      badge: 'From ₹299',
-      icon: Droplets,
-      color: 'bg-cyan-50 text-cyan-700 border-cyan-100',
-      onClick: () => jumpToServiceTab('services'),
-    },
-    {
-      title: 'Valet Services',
-      subtitle: 'Events & Malls',
-      badge: 'Verified',
-      icon: KeyRound,
-      color: 'bg-rose-50 text-rose-700 border-rose-100',
-      onClick: () => jumpToServiceTab('services'),
-    },
-    {
-      title: 'Car Loan EMI',
-      subtitle: 'Instant Eligibility',
-      badge: '8.75% p.a.',
-      icon: BadgeIndianRupee,
-      color: 'bg-orange-50 text-orange-700 border-orange-100',
-      onClick: () => jumpToServiceTab('services'),
+      id: 'at-the-property',
+      heading: 'At the property',
+      blurb: 'Parking bays, car care and financing once you have arrived.',
+      items: [
+        {
+          title: 'Reserve a bay',
+          subtitle: 'Hold a spot at malls, airports and tech parks ahead of time',
+          badge: 'Pre-book',
+          icon: ParkingSquare,
+          onClick: () => jumpToServiceTab('parking'),
+        },
+        {
+          title: 'Doorstep wash',
+          subtitle: 'Waterless foam clean at your parking slot',
+          badge: 'From ₹299',
+          icon: Droplets,
+          onClick: () => jumpToServiceTab('services'),
+        },
+        {
+          title: 'Valet on call',
+          subtitle: 'Trained drivers for events, hotels and busy venues',
+          badge: 'Vetted crew',
+          icon: KeyRound,
+          onClick: () => jumpToServiceTab('services'),
+        },
+        {
+          title: 'EMI planner',
+          subtitle: 'Estimate monthly instalments before you buy a car',
+          badge: 'Calculator',
+          icon: BadgeIndianRupee,
+          onClick: () => jumpToServiceTab('services'),
+        },
+      ],
     },
   ];
 
+  let runningIndex = 0;
+
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D97706]">
-            Do More with Fastgo
-          </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-1">
-            One Super-Portal for Every Vehicle Need
-          </h2>
-        </div>
-        <p className="text-xs sm:text-sm text-[#78716C]">
-          Click any service below to launch its interactive workflow
+      <div className="mb-8 max-w-2xl">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#D97706]">
+          Shortcut Index
+        </span>
+        <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-1">
+          Pick a task, we will open the right desk
+        </h2>
+        <p className="text-sm text-[#78716C] mt-1.5">
+          Each line below jumps straight to the matching workflow higher up the page.
         </p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
-        {items.map((item) => {
-          const Icon = item.icon;
-          return (
-            <button
-              key={item.title}
-              onClick={item.onClick}
-              className="group text-left bg-white/90 rounded-2xl border border-[#E7E5E4] p-4 hover:border-amber-400/60 hover:shadow-[0_16px_40px_rgba(217,119,6,0.12)] hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div
-                  className={`h-11 w-11 rounded-xl border flex items-center justify-center ${item.color} group-hover:scale-105 transition-transform`}
-                >
-                  <Icon className="h-5 w-5" />
-                </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 group-hover:bg-amber-50 group-hover:text-[#D97706] transition">
-                  {item.badge}
-                </span>
-              </div>
-              <div className="mt-3.5">
-                <h3 className="text-sm font-bold text-slate-900 group-hover:text-[#D97706] transition">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-slate-500 mt-0.5">{item.subtitle}</p>
-              </div>
-            </button>
-          );
-        })}
+      <div className="space-y-10">
+        {groups.map((group) => (
+          <div key={group.id} className="grid lg:grid-cols-12 gap-4 lg:gap-8">
+            <div className="lg:col-span-3">
+              <h3 className="font-display text-lg font-bold text-[#0C0A09] border-l-4 border-[#D97706] pl-3">
+                {group.heading}
+              </h3>
+              <p className="text-xs text-[#78716C] mt-2 pl-4 leading-relaxed">{group.blurb}</p>
+            </div>
+
+            <ul className="lg:col-span-9 divide-y divide-[#E7E5E4] rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden">
+              {group.items.map((item) => {
+                runningIndex += 1;
+                const Icon = item.icon;
+                const indexLabel = String(runningIndex).padStart(2, '0');
+                return (
+                  <li key={item.title}>
+                    <button
+                      type="button"
+                      onClick={item.onClick}
+                      className="group w-full flex items-center gap-4 px-4 py-3.5 text-left hover:bg-amber-50/60 transition cursor-pointer"
+                    >
+                      <span className="font-display text-sm font-bold text-[#A8A29E] group-hover:text-[#D97706] w-7 shrink-0 tabular-nums">
+                        {indexLabel}
+                      </span>
+                      <span className="h-9 w-9 shrink-0 rounded-lg bg-[#F5F5F4] text-[#44403C] flex items-center justify-center group-hover:bg-[#D97706] group-hover:text-white transition">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-bold text-[#0C0A09]">{item.title}</span>
+                        <span className="block text-xs text-[#78716C] mt-0.5">{item.subtitle}</span>
+                      </span>
+                      <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-md border border-[#E7E5E4] text-[#57534E] group-hover:border-amber-300 group-hover:text-[#B45309] transition">
+                        {item.badge}
+                      </span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[#A8A29E] group-hover:text-[#D97706] group-hover:translate-x-0.5 transition" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

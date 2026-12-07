@@ -62,8 +62,8 @@ export const HeroSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
-          {/* Left Marketing + Quick Action CTAs */}
-          <div className="lg:col-span-6 space-y-6 animate-rise-in">
+          {/* Marketing copy — sits right on desktop */}
+          <div className="lg:col-span-6 lg:order-2 space-y-6 animate-rise-in">
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-300/25 px-3.5 py-1.5 text-xs font-semibold text-amber-100 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               {accountMode === 'corporate'
@@ -128,15 +128,18 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Park+-Style Interactive Lookup Card */}
-          <div className="lg:col-span-6">
-            <div className="bg-white text-slate-900 rounded-[1.35rem] shadow-[0_30px_80px_rgba(12,10,9,0.35)] border border-amber-100/70 overflow-hidden animate-rise-in" style={{ animationDelay: '120ms' }}>
-              {/* Tabs */}
-              <div className="grid grid-cols-3 bg-[#FAFAF9] p-1.5 gap-1">
+          {/* Plate desk — first on desktop */}
+          <div className="lg:col-span-6 lg:order-1">
+            <div className="bg-[#FAFAF9] text-slate-900 rounded-none sm:rounded-3xl shadow-[0_24px_60px_rgba(12,10,9,0.4)] border border-white/20 overflow-hidden animate-rise-in ring-1 ring-amber-500/20" style={{ animationDelay: '120ms' }}>
+              <div className="bg-[#0C0A09] px-5 py-3 flex items-center justify-between">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-300">Plate Desk</p>
+                <p className="text-[11px] text-stone-400">Live lookup</p>
+              </div>
+              <div className="grid grid-cols-3 border-b border-stone-200">
                 {[
-                  { id: 'fastag' as HeroTab, label: 'FASTag Status', icon: Zap },
-                  { id: 'challan' as HeroTab, label: 'E-Challan', icon: FileWarning },
-                  { id: 'rto' as HeroTab, label: 'Vehicle Details', icon: Car },
+                  { id: 'fastag' as HeroTab, label: 'Tag Pulse', icon: Zap },
+                  { id: 'challan' as HeroTab, label: 'Fines', icon: FileWarning },
+                  { id: 'rto' as HeroTab, label: 'RC File', icon: Car },
                 ].map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
@@ -144,10 +147,10 @@ export const HeroSection: React.FC = () => {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+                      className={`flex items-center justify-center gap-1.5 py-3 px-2 text-xs sm:text-sm font-bold transition cursor-pointer border-b-2 ${
                         active
-                          ? 'bg-white text-[#D97706] shadow-sm'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-[#D97706] border-[#D97706]'
+                          : 'text-slate-500 border-transparent hover:text-slate-900 hover:bg-white/70'
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -160,7 +163,7 @@ export const HeroSection: React.FC = () => {
               <div className="p-5 sm:p-6 space-y-4">
                 <form onSubmit={handleLookup} className="space-y-3">
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    Enter Vehicle Registration Number
+                    Plate number
                   </label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
@@ -180,13 +183,12 @@ export const HeroSection: React.FC = () => {
                       className="rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white px-5 py-3 font-bold text-sm flex items-center gap-1.5 shadow-md transition cursor-pointer shrink-0"
                     >
                       <Search className="h-4 w-4" />
-                      Check
+                      Look up
                     </button>
                   </div>
 
-                  {/* Quick Demo Plate Chips */}
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="text-slate-400 font-medium">Try demo plates:</span>
+                    <span className="text-slate-400 font-medium">Sample plates:</span>
                     {['MH12DE1433', 'DL01CA9821', 'KA05MJ4410', 'HR26DK8337'].map((plate) => (
                       <button
                         key={plate}
@@ -235,7 +237,7 @@ export const HeroSection: React.FC = () => {
                       {hasSearched && (
                         <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md flex items-center gap-1">
                           <CheckCircle2 className="h-3 w-3" />
-                          NETC Live
+                          Live desk
                         </span>
                       )}
                     </div>
@@ -283,7 +285,7 @@ export const HeroSection: React.FC = () => {
                             className="flex-1 rounded-lg bg-[#D97706] hover:bg-[#1C1917] text-white py-2 px-3 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                           >
                             <Zap className="h-3.5 w-3.5" />
-                            Recharge Now
+                            Top up now
                           </button>
                           {liveVehicle.kycStatus !== 'Full KYC' ? (
                             <button
@@ -334,7 +336,7 @@ export const HeroSection: React.FC = () => {
                           onClick={() => jumpToServiceTab('challan', liveVehicle.regNo)}
                           className="w-full rounded-lg bg-[#D97706] hover:bg-[#D97706] text-white py-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                         >
-                          View & Settle E-Challans
+                          Open fine desk
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -366,7 +368,7 @@ export const HeroSection: React.FC = () => {
                           onClick={() => jumpToServiceTab('rto', liveVehicle.regNo)}
                           className="w-full rounded-lg border border-[#D97706] text-[#D97706] hover:bg-amber-50 py-2 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                         >
-                          Full Vahan Report & Reminders
+                          Open RC file
                           <ArrowRight className="h-3.5 w-3.5" />
                         </button>
                       </div>
@@ -381,14 +383,14 @@ export const HeroSection: React.FC = () => {
                     className="inline-flex items-center gap-1 hover:text-[#D97706] font-semibold cursor-pointer"
                   >
                     <Truck className="h-3.5 w-3.5" />
-                    Track FASTag Dispatch
+                    Track tag delivery
                   </button>
                   <button
                     onClick={() => jumpToFastagTab('kyc')}
                     className="inline-flex items-center gap-1 hover:text-[#D97706] font-semibold cursor-pointer"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
-                    Unblock / Video-KYC
+                    Clear KYC hold
                   </button>
                 </div>
               </div>

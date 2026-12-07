@@ -108,12 +108,12 @@ export const FastagHub: React.FC = () => {
   const currentKycVehicle = vehicles.find((v) => v.regNo === normalizeRegNo(kycRegNo));
 
   const tabs: { id: FastagHubTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'recharge', label: 'Quick Recharge', icon: Zap },
-    { id: 'apply', label: 'Apply New FASTag', icon: PlusCircle },
-    { id: 'auto-recharge', label: 'Auto-Recharge', icon: RefreshCw },
+    { id: 'recharge', label: 'Top-up', icon: Zap },
+    { id: 'apply', label: 'New Tag', icon: PlusCircle },
+    { id: 'auto-recharge', label: 'Wallet Autopilot', icon: RefreshCw },
     { id: 'annual-pass', label: 'Annual Pass', icon: Sparkles },
-    { id: 'track', label: 'Track & KYV', icon: Truck },
-    { id: 'kyc', label: 'Video-KYC / Unblock', icon: ShieldCheck },
+    { id: 'track', label: 'Delivery Tracker', icon: Truck },
+    { id: 'kyc', label: 'KYC Desk', icon: ShieldCheck },
   ];
 
   const handleRechargeSubmit = (e: React.FormEvent) => {
@@ -210,20 +210,20 @@ export const FastagHub: React.FC = () => {
     <section id="fastag-hub" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="mb-6">
         <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-          NETC FASTag Operations Center
+          Tag Control Room
         </span>
         <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-0.5">
-          Manage Your FASTag End-to-End
+          Everything Your Toll Tag Needs, Under One Roof
         </h2>
         <p className="text-sm text-slate-500 mt-1">
-          Instant recharges, paperless issuance, auto-pay mandates, NHAI Annual Pass, dispatch
-          tracking & instant Video-KYC.
+          Top up in seconds, order a fresh tag, set a wallet safety net, grab the yearly pass,
+          follow your delivery and clear KYC holds without leaving this page.
         </p>
       </div>
 
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+      <div className="bg-white rounded-none sm:rounded-[1.75rem] border border-stone-300/80 shadow-[8px_8px_0_0_#0C0A09] overflow-hidden">
         {/* Scrollable Tab Bar */}
-        <div className="flex overflow-x-auto border-b border-slate-200 bg-slate-50/80 px-2 pt-2 gap-1">
+        <div className="flex overflow-x-auto border-b border-stone-200 bg-[#0C0A09] px-2 pt-2 gap-1">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeFastagTab === tab.id;
@@ -233,8 +233,8 @@ export const FastagHub: React.FC = () => {
                 onClick={() => setActiveFastagTab(tab.id)}
                 className={`flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap rounded-t-xl border-b-2 transition cursor-pointer ${
                   active
-                    ? 'bg-white text-[#D97706] border-[#D97706] shadow-xs'
-                    : 'text-slate-600 border-transparent hover:text-slate-900 hover:bg-white/60'
+                    ? 'bg-white text-[#0C0A09] border-amber-400 shadow-xs'
+                    : 'text-stone-300 border-transparent hover:text-white hover:bg-white/10'
                 }`}
               >
                 <Icon className="h-4 w-4" />

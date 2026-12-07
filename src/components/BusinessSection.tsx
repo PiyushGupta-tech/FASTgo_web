@@ -104,18 +104,18 @@ export const BusinessSection: React.FC = () => {
       <div className="rounded-3xl bg-gradient-to-r from-[#0C0A09] via-[#1C1917] to-[#B45309] text-white p-8 sm:p-10 shadow-xl">
         <div className="text-center max-w-2xl mx-auto mb-8">
           <span className="text-xs font-bold uppercase tracking-widest text-sky-300">
-            6+ Years • Pan-India Scale
+            Built for Volume • Pan-India Reach
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold mt-1">
-            Multitude of Solutions. Countless Happy Car Owners.
+            One Platform, Millions of Smoother Journeys
           </h2>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           {[
-            { num: '20 Million+', label: 'Cars Listed & Active' },
-            { num: '100 Million+', label: 'FASTag Transactions' },
-            { num: '50 Million+', label: 'Trusted Users' },
-            { num: '1 Million+', label: 'Smart Parking Locations' },
+            { num: '20 Million+', label: 'Vehicles on the Network' },
+            { num: '100 Million+', label: 'Toll Payments Processed' },
+            { num: '50 Million+', label: 'Registered Drivers' },
+            { num: '1 Million+', label: 'Parking Spots Connected' },
           ].map((stat) => (
             <div key={stat.label} className="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/15">
               <p className="text-2xl sm:text-3xl font-black text-white">{stat.num}</p>
@@ -125,7 +125,7 @@ export const BusinessSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Park+ for Business Solutions + Interactive Demo Form */}
+      {/* Business Solutions + Interactive Demo Form */}
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-7 space-y-5">
           <div>
@@ -133,10 +133,10 @@ export const BusinessSection: React.FC = () => {
               Fastgo for Business
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-0.5">
-              Enterprise Parking, ANPR & FASTag Access Control
+              Run Gates, Bays & Plates Without Cash or Queues
             </h2>
             <p className="text-sm text-slate-500 mt-1">
-              Trusted by Corporates, Gated Societies, Malls, Hotels, Airports, and Fleet Operators.
+              Built for offices, residential societies, retail complexes, hotels, airports and fleet yards.
             </p>
           </div>
 
@@ -194,10 +194,10 @@ export const BusinessSection: React.FC = () => {
         <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-lg p-6 space-y-4">
           <div>
             <h3 className="text-lg font-extrabold text-slate-900">
-              Let Us Solve Your Parking & Fleet Needs
+              Tell Us About Your Site
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Schedule a live hardware + dashboard demo for your property.
+              Book a walkthrough of the gate hardware and the control dashboard.
             </p>
           </div>
 
@@ -301,7 +301,7 @@ export const BusinessSection: React.FC = () => {
       {/* Trusted Clients Marquee */}
       <div className="border-y border-slate-200 py-6 overflow-hidden">
         <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-4">
-          Trusted by India&apos;s Leading Enterprises & Developers
+          Teams Already Running on Fastgo
         </p>
         <div className="overflow-hidden relative">
           <div className="animate-marquee flex items-center gap-8">

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ShieldCheck,
   PhoneCall,
   UserCircle2,
   Menu,
@@ -36,65 +35,38 @@ export const Navbar: React.FC = () => {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const navItems: { label: string; action: () => void; highlight?: boolean }[] = [
+    { label: 'Top-up', action: () => jumpToFastagTab('recharge') },
+    { label: 'New Tag', action: () => jumpToFastagTab('apply') },
+    { label: 'Annual Pass', action: () => jumpToFastagTab('annual-pass'), highlight: true },
+    { label: 'Challans', action: () => jumpToServiceTab('challan') },
+    { label: 'Parking', action: () => jumpToServiceTab('parking') },
+    { label: 'KYC Desk', action: () => jumpToFastagTab('track') },
+    { label: 'Business', action: () => scrollTo('business') },
+    { label: 'Fees', action: () => scrollTo('fees-faq') },
+  ];
+
+  const mobileItems: { label: string; action: () => void }[] = [
+    { label: 'Top-up a tag', action: () => jumpToFastagTab('recharge') },
+    { label: 'Order a new tag', action: () => jumpToFastagTab('apply') },
+    { label: 'Annual Pass (₹3,000)', action: () => jumpToFastagTab('annual-pass') },
+    { label: 'Wallet autopilot', action: () => jumpToFastagTab('auto-recharge') },
+    { label: 'Delivery tracker & KYC desk', action: () => jumpToFastagTab('track') },
+    { label: 'Challans', action: () => jumpToServiceTab('challan') },
+    { label: 'Parking', action: () => jumpToServiceTab('parking') },
+    { label: 'Fastgo for Business', action: () => scrollTo('business') },
+    { label: 'Fees, FAQs & help', action: () => scrollTo('fees-faq') },
+  ];
+
+  const modes: { id: 'retail' | 'corporate'; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: 'retail', label: 'Personal', icon: User },
+    { id: 'corporate', label: 'Business', icon: Building2 },
+  ];
+
   return (
-    <header className="sticky top-0 z-40 w-full">
-      <div className="bg-[#0C0A09] text-stone-200 text-xs border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-full bg-white/8 p-0.5 border border-white/10">
-              <button
-                onClick={() => setAccountMode('retail')}
-                className={`flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                  accountMode === 'retail'
-                    ? 'bg-amber-400 text-[#0C0A09] shadow-sm'
-                    : 'text-stone-300 hover:text-white'
-                }`}
-              >
-                <User className="h-3 w-3" />
-                Retail
-              </button>
-              <button
-                onClick={() => setAccountMode('corporate')}
-                className={`flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-semibold transition cursor-pointer ${
-                  accountMode === 'corporate'
-                    ? 'bg-amber-400 text-[#0C0A09] shadow-sm'
-                    : 'text-stone-300 hover:text-white'
-                }`}
-              >
-                <Building2 className="h-3 w-3" />
-                Corporate Fleet
-              </button>
-            </div>
-            <span className="hidden md:inline-flex items-center gap-1 text-amber-300 font-medium ml-2">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              NETC & NPCI Certified Portal
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 text-[11px]">
-            <span className="hidden sm:inline text-stone-300">
-              Missed Call Balance: <strong className="text-white">720-805-3999</strong>
-            </span>
-            <span className="hidden lg:inline text-stone-300">
-              WhatsApp: <strong className="text-white">70-700-222-22</strong>
-            </span>
-            <a
-              href="#support"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('fees-faq');
-              }}
-              className="inline-flex items-center gap-1 text-amber-300 hover:text-amber-200 font-semibold"
-            >
-              <PhoneCall className="h-3 w-3" />
-              NHAI 1033
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-white/90 backdrop-blur-xl border-b border-[#E7E5E4] shadow-[0_8px_30px_rgba(12,10,9,0.04)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 w-full bg-white/92 backdrop-blur-xl border-b border-[#E7E5E4] shadow-[0_6px_24px_rgba(12,10,9,0.05)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <a
             href="#top"
             onClick={(e) => {
@@ -107,113 +79,136 @@ export const Navbar: React.FC = () => {
             <FastgoLogo variant="light" size="md" />
           </a>
 
-          <nav className="hidden lg:flex items-center gap-0.5 text-sm font-semibold text-[#44403C]">
-            <button
-              onClick={() => jumpToFastagTab('recharge')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-[#D97706] transition cursor-pointer"
-            >
-              Recharge
-            </button>
-            <button
-              onClick={() => jumpToFastagTab('apply')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-[#D97706] transition cursor-pointer"
-            >
-              Apply FASTag
-            </button>
-            <button
-              onClick={() => jumpToFastagTab('annual-pass')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-amber-700 transition flex items-center gap-1 cursor-pointer"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-              Annual Pass
-            </button>
-            <button
-              onClick={() => jumpToServiceTab('challan')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-[#D97706] transition cursor-pointer"
-            >
-              E-Challan
-            </button>
-            <button
-              onClick={() => jumpToServiceTab('parking')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-[#D97706] transition cursor-pointer"
-            >
-              Smart Parking
-            </button>
-            <button
-              onClick={() => jumpToFastagTab('track')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-[#D97706] transition cursor-pointer"
-            >
-              Track & KYC
-            </button>
-            <button
-              onClick={() => scrollTo('business')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-[#D97706] transition cursor-pointer"
-            >
-              For Business
-            </button>
-            <button
-              onClick={() => scrollTo('fees-faq')}
-              className="px-3 py-2 rounded-lg hover:bg-amber-50 hover:text-[#D97706] transition cursor-pointer"
-            >
-              Fees & FAQs
-            </button>
-          </nav>
+          <div
+            className="hidden sm:inline-flex rounded-lg bg-[#F5F5F4] p-0.5 border border-[#E7E5E4]"
+            role="group"
+            aria-label="Account type"
+          >
+            {modes.map((m) => {
+              const Icon = m.icon;
+              const active = accountMode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setAccountMode(m.id)}
+                  aria-pressed={active}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
+                    active
+                      ? 'bg-[#0C0A09] text-white shadow-sm'
+                      : 'text-[#57534E] hover:text-[#0C0A09]'
+                  }`}
+                >
+                  <Icon className="h-3 w-3" />
+                  {m.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-          <div className="flex items-center gap-2.5">
-            {session.isLoggedIn ? (
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setIsPortalOpen(true)}
-                  className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs sm:text-sm font-semibold text-[#D97706] hover:bg-amber-100 transition cursor-pointer"
-                >
-                  <Wallet className="h-4 w-4 text-[#D97706]" />
-                  <span className="hidden sm:inline">{session.name.split(' ')[0]}</span>
-                  <span className="bg-[#D97706] text-white text-xs px-2 py-0.5 rounded-md font-bold">
-                    ₹{totalBalance.toLocaleString('en-IN')}
-                  </span>
-                </button>
-                <button
-                  onClick={logoutSession}
-                  className="p-2 rounded-lg text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
-                  title="Sign Out"
-                >
-                  <LogOut className="h-4 w-4" />
-                </button>
-              </div>
-            ) : (
+        <nav className="hidden xl:flex items-center gap-0.5 text-[13px] font-semibold text-[#44403C]">
+          {navItems.map((item) => (
+            <button
+              key={item.label}
+              onClick={item.action}
+              className="px-2.5 py-2 rounded-lg hover:bg-amber-50 hover:text-[#B45309] transition flex items-center gap-1 cursor-pointer"
+            >
+              {item.highlight && <Sparkles className="h-3.5 w-3.5 text-amber-500" />}
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <div className="hidden 2xl:flex flex-col leading-tight text-[10px] text-[#78716C] text-right">
+            <span>
+              Missed call: <strong className="text-[#0C0A09]">720-805-3999</strong>
+            </span>
+            <span>
+              WhatsApp: <strong className="text-[#0C0A09]">70-700-222-22</strong>
+            </span>
+          </div>
+          <a
+            href="#support"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo('fees-faq');
+            }}
+            className="hidden xl:inline-flex items-center gap-1 text-xs font-bold text-[#B45309] hover:text-[#D97706]"
+            title="Highway helpline"
+          >
+            <PhoneCall className="h-3.5 w-3.5" />
+            1033
+          </a>
+
+          {session.isLoggedIn ? (
+            <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsPortalOpen(true)}
-                className="flex items-center gap-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white px-4 py-2.5 text-sm font-semibold shadow-md shadow-amber-900/15 transition cursor-pointer"
+                className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs sm:text-sm font-semibold text-[#D97706] hover:bg-amber-100 transition cursor-pointer"
               >
-                <UserCircle2 className="h-4 w-4" />
-                <span>Portal Login</span>
+                <Wallet className="h-4 w-4 text-[#D97706]" />
+                <span className="hidden sm:inline">{session.name.split(' ')[0]}</span>
+                <span className="bg-[#D97706] text-white text-xs px-2 py-0.5 rounded-md font-bold">
+                  ₹{totalBalance.toLocaleString('en-IN')}
+                </span>
               </button>
-            )}
-
+              <button
+                onClick={logoutSession}
+                className="p-2 rounded-lg text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                title="Sign Out"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
             <button
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-lg text-[#44403C] hover:bg-amber-50"
-              aria-label="Toggle Menu"
+              onClick={() => setIsPortalOpen(true)}
+              className="flex items-center gap-2 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white px-4 py-2 text-sm font-semibold shadow-md shadow-amber-900/15 transition cursor-pointer"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <UserCircle2 className="h-4 w-4" />
+              <span>My Desk</span>
             </button>
-          </div>
+          )}
+
+          <button
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="xl:hidden p-2 rounded-lg text-[#44403C] hover:bg-amber-50"
+            aria-label="Toggle Menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-[#E7E5E4] shadow-lg px-4 py-3 space-y-1 animate-fade-in-up">
-          {[
-            { label: 'Quick Recharge', action: () => jumpToFastagTab('recharge') },
-            { label: 'Apply New FASTag', action: () => jumpToFastagTab('apply') },
-            { label: 'Activate Annual Pass (₹3,000)', action: () => jumpToFastagTab('annual-pass') },
-            { label: 'Auto-Recharge Setup', action: () => jumpToFastagTab('auto-recharge') },
-            { label: 'Track Dispatch & Video-KYC', action: () => jumpToFastagTab('track') },
-            { label: 'E-Challan Check & Pay', action: () => jumpToServiceTab('challan') },
-            { label: 'Smart Parking Booking', action: () => jumpToServiceTab('parking') },
-            { label: 'Park+ for Business', action: () => scrollTo('business') },
-            { label: 'Fees, FAQs & Support', action: () => scrollTo('fees-faq') },
-          ].map((item) => (
+        <div className="xl:hidden bg-white border-t border-[#E7E5E4] shadow-lg px-4 py-3 space-y-1 animate-fade-in-up">
+          <div className="sm:hidden flex gap-1.5 pb-2" role="group" aria-label="Account type">
+            {modes.map((m) => {
+              const Icon = m.icon;
+              const active = accountMode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setAccountMode(m.id)}
+                  aria-pressed={active}
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                    active
+                      ? 'bg-[#0C0A09] text-white border-[#0C0A09]'
+                      : 'bg-[#F5F5F4] text-[#57534E] border-[#E7E5E4]'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {m.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {mobileItems.map((item) => (
             <button
               key={item.label}
               onClick={() => {
@@ -225,6 +220,17 @@ export const Navbar: React.FC = () => {
               {item.label}
             </button>
           ))}
+
+          <div className="mt-2 pt-3 border-t border-[#E7E5E4] px-3 text-[11px] text-[#78716C] space-y-0.5">
+            <p>
+              Need a hand? Missed call for balance:{' '}
+              <strong className="text-[#0C0A09]">720-805-3999</strong>
+            </p>
+            <p>
+              WhatsApp us: <strong className="text-[#0C0A09]">70-700-222-22</strong> · Highway helpline:{' '}
+              <strong className="text-[#B45309]">1033</strong>
+            </p>
+          </div>
         </div>
       )}
     </header>

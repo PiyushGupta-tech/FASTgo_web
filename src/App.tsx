@@ -19,9 +19,9 @@ export const App: React.FC = () => {
         <Navbar />
         <main className="flex-1">
           <HeroSection />
-          <QuickServicesGrid />
           <FastagHub />
           <VehicleServicesHub />
+          <QuickServicesGrid />
           <BusinessSection />
           <FeesFaqSupport />
         </main>

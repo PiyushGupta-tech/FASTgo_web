@@ -89,10 +89,10 @@ export const VehicleServicesHub: React.FC = () => {
   const totalInterest = totalPayable - loanAmount;
 
   const tabs: { id: ServiceHubTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'challan', label: 'E-Challan Pay', icon: FileWarning },
-    { id: 'parking', label: 'Smart Parking', icon: ParkingSquare },
-    { id: 'rto', label: 'RTO & Insurance', icon: Car },
-    { id: 'services', label: 'Car Wash & Loan EMI', icon: Wrench },
+    { id: 'challan', label: 'Challans', icon: FileWarning },
+    { id: 'parking', label: 'Parking', icon: ParkingSquare },
+    { id: 'rto', label: 'RC & Cover', icon: Car },
+    { id: 'services', label: 'Care & EMI', icon: Wrench },
   ];
 
   const insPriceMap = {
@@ -108,18 +108,18 @@ export const VehicleServicesHub: React.FC = () => {
   };
 
   return (
-    <section id="vehicle-services" className="bg-slate-100/80 border-y border-slate-200/80 py-14">
+    <section id="vehicle-services" className="bg-[#0C0A09] text-white border-y border-stone-800 py-14">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
-            Park+ Inspired Car Owner Suite
+          <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+            Garage Companion
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0C0A09] mt-0.5">
-            E-Challan, Smart Parking, Vahan RTO & Car Care
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">
+            Fines, Bays, Registration Records & Car Care in One Place
           </h2>
         </div>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+        <div className="bg-white rounded-none sm:rounded-[1.75rem] border border-stone-300/80 shadow-[8px_8px_0_0_#D97706] overflow-hidden">
           <div className="flex overflow-x-auto border-b border-slate-200 bg-slate-50 px-2 pt-2 gap-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
