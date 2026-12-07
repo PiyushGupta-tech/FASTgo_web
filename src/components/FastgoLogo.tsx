@@ -16,8 +16,8 @@ export const FastgoLogo: React.FC<FastgoLogoProps> = ({
   return (
     <div className="group relative inline-flex flex-col leading-none select-none" title="FASTgo">
       <span className={`${titleSize} font-display font-black tracking-[-0.04em]`}>
-        <span className={isDark ? 'text-white' : 'text-[#0C0A09]'}>FAST</span>
-        <span className="text-amber-500">go</span>
+        <span className={`${isDark ? 'text-white' : 'text-[#0C0A09]'} italic`}>FAST</span>
+        <span className="text-amber-500 font-black italic logo-go-word-anim">go</span>
       </span>
       <span className={`mt-1 ${subSize} font-bold tracking-[0.22em] uppercase ${isDark ? 'text-amber-300/90' : 'text-amber-700'}`}>
         Mobility Stack

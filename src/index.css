@@ -87,6 +87,21 @@
   animation: goPulse 2.4s ease-in-out infinite;
 }
 
+@keyframes goWordmarkAnim {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+.logo-go-word-anim {
+  transform-origin: bottom center;
+  animation: goWordmarkAnim 1.8s ease-in-out infinite;
+}
+
 @keyframes signalPulse {
   0%,
   100% {
