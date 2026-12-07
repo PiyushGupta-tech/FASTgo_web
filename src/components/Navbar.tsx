@@ -4,8 +4,6 @@ import {
   UserCircle2,
   Menu,
   X,
-  Building2,
-  User,
   Wallet,
   Sparkles,
   LogOut,
@@ -15,8 +13,6 @@ import { FastgoLogo } from './FastgoLogo';
 
 export const Navbar: React.FC = () => {
   const {
-    accountMode,
-    setAccountMode,
     session,
     setIsPortalOpen,
     logoutSession,
@@ -58,11 +54,6 @@ export const Navbar: React.FC = () => {
     { label: 'Fees, FAQs & help', action: () => scrollTo('fees-faq') },
   ];
 
-  const modes: { id: 'retail' | 'corporate'; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { id: 'retail', label: 'Personal', icon: User },
-    { id: 'corporate', label: 'Business', icon: Building2 },
-  ];
-
   return (
     <header className="sticky top-0 z-40 w-full bg-white/92 backdrop-blur-xl border-b border-[#E7E5E4] shadow-[0_6px_24px_rgba(12,10,9,0.05)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
@@ -78,33 +69,6 @@ export const Navbar: React.FC = () => {
           >
             <FastgoLogo variant="light" size="md" />
           </a>
-
-          <div
-            className="hidden sm:inline-flex rounded-lg bg-[#F5F5F4] p-0.5 border border-[#E7E5E4]"
-            role="group"
-            aria-label="Account type"
-          >
-            {modes.map((m) => {
-              const Icon = m.icon;
-              const active = accountMode === m.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setAccountMode(m.id)}
-                  aria-pressed={active}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer ${
-                    active
-                      ? 'bg-[#0C0A09] text-white shadow-sm'
-                      : 'text-[#57534E] hover:text-[#0C0A09]'
-                  }`}
-                >
-                  <Icon className="h-3 w-3" />
-                  {m.label}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
         <nav className="hidden xl:flex items-center gap-0.5 text-[13px] font-semibold text-[#44403C]">
@@ -185,29 +149,6 @@ export const Navbar: React.FC = () => {
 
       {mobileMenuOpen && (
         <div className="xl:hidden bg-white border-t border-[#E7E5E4] shadow-lg px-4 py-3 space-y-1 animate-fade-in-up">
-          <div className="sm:hidden flex gap-1.5 pb-2" role="group" aria-label="Account type">
-            {modes.map((m) => {
-              const Icon = m.icon;
-              const active = accountMode === m.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setAccountMode(m.id)}
-                  aria-pressed={active}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
-                    active
-                      ? 'bg-[#0C0A09] text-white border-[#0C0A09]'
-                      : 'bg-[#F5F5F4] text-[#57534E] border-[#E7E5E4]'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {m.label}
-                </button>
-              );
-            })}
-          </div>
-
           {mobileItems.map((item) => (
             <button
               key={item.label}
