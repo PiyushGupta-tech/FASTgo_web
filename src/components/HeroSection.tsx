@@ -63,68 +63,77 @@ export const HeroSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
           {/* Marketing copy — sits right on desktop */}
-          <div className="lg:col-span-6 lg:order-2 space-y-6 animate-rise-in">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-300/25 px-3.5 py-1.5 text-xs font-semibold text-amber-100 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              {accountMode === 'corporate'
-                ? 'Fleet desk for bulk tags, shared wallets & live usage control'
-                : 'Built for Indian roads — tags, fines, parking & KYC in one desk'}
+          <div className="lg:col-span-6 lg:order-2 space-y-7 animate-rise-in">
+            <div className="space-y-3">
+              <p className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-none">
+                FASTgo
+              </p>
+              <p className="text-amber-300 text-sm font-semibold">
+                {accountMode === 'corporate'
+                  ? 'Fleet control for shared wallets & bulk tag rollout'
+                  : 'Your roadside operations layer for Indian vehicles'}
+              </p>
             </div>
 
-            <p className="font-display text-amber-200/90 text-sm font-semibold tracking-[0.18em] uppercase">
-              FASTgo Vehicle Desk
-            </p>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1]">
-              Stay highway-ready with{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-orange-200">
-                FASTag, fines & parking
-              </span>{' '}
-              handled in minutes.
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-[2.6rem] font-bold tracking-tight leading-[1.15] text-stone-100 max-w-xl">
+              Stop juggling five apps.{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-orange-300">
+                Run your plate from one command strip.
+              </span>
             </h1>
 
-            <p className="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
-              Top up your NETC wallet, unlock the NHAI ₹3,000 Annual Pass, clear unpaid
-              E-Challans, reserve mall or airport parking, and finish Video-KYC without
-              bouncing between apps.
-            </p>
+            <ul className="space-y-2.5 text-sm text-stone-300 max-w-md">
+              {[
+                'Credit the NETC wallet before the next plaza',
+                'Settle unpaid challans without leaving the page',
+                'Hold a mall bay or finish Video-KYC in the same session',
+              ].map((line) => (
+                <li key={line} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-amber-400 mt-0.5 shrink-0" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
 
-            <div className="flex flex-wrap gap-3 pt-1">
-              <button
-                onClick={() => jumpToFastagTab('apply')}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white px-5 py-3 text-sm font-bold shadow-lg shadow-orange-900/25 transition cursor-pointer"
-              >
-                Get a New Tag
-                <ArrowRight className="h-4 w-4" />
-              </button>
+            <div className="flex flex-col sm:flex-row sm:items-stretch gap-2.5 pt-1 max-w-lg">
               <button
                 onClick={() => jumpToFastagTab('recharge', liveVehicle?.regNo)}
-                className="inline-flex items-center gap-2 rounded-xl bg-white text-[#0C0A09] hover:bg-slate-100 px-5 py-3 text-sm font-bold shadow-md transition cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#0C0A09] px-5 py-3.5 text-sm font-extrabold transition cursor-pointer"
               >
-                <Zap className="h-4 w-4 text-[#D97706]" />
-                Top Up Wallet
+                <Zap className="h-4 w-4" />
+                Credit wallet now
               </button>
               <button
-                onClick={() => jumpToFastagTab('annual-pass', liveVehicle?.regNo)}
-                className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white px-4 py-3 text-sm font-semibold backdrop-blur-sm transition cursor-pointer"
+                onClick={() => jumpToFastagTab('apply')}
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-white/30 hover:bg-white/10 text-white px-5 py-3.5 text-sm font-bold transition cursor-pointer"
               >
-                <Sparkles className="h-4 w-4 text-amber-300" />
-                Unlock Annual Pass
+                Issue a fresh tag
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/15 max-w-lg">
-              <div>
-                <p className="text-lg sm:text-xl font-extrabold text-white">Pan-India</p>
-                <p className="text-[11px] text-slate-300">NETC plaza acceptance</p>
-              </div>
-              <div>
-                <p className="text-lg sm:text-xl font-extrabold text-white">Bank-grade</p>
-                <p className="text-[11px] text-slate-300">Encrypted wallet flows</p>
-              </div>
-              <div>
-                <p className="text-lg sm:text-xl font-extrabold text-white">One desk</p>
-                <p className="text-[11px] text-slate-300">Tag, challan & parking</p>
-              </div>
+            <button
+              onClick={() => jumpToFastagTab('annual-pass', liveVehicle?.regNo)}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-amber-200 hover:text-amber-100 transition cursor-pointer"
+            >
+              <Sparkles className="h-4 w-4" />
+              Prefer the ₹3,000 NHAI yearly pass? Start here
+            </button>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {[
+                { k: '01', v: 'Works on NETC plazas nationwide' },
+                { k: '02', v: 'OTP desk with encrypted sessions' },
+                { k: '03', v: 'Tag + fine + bay tools linked' },
+              ].map((item) => (
+                <div
+                  key={item.k}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] text-stone-200"
+                >
+                  <span className="font-mono font-bold text-amber-300">{item.k}</span>
+                  {item.v}
+                </div>
+              ))}
             </div>
           </div>
 
